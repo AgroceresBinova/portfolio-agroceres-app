@@ -31,8 +31,6 @@ jobs:
       - name: Instalar Capacitor
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/ios
-        run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/ios
 
       - name: Preparar aplicação web
         run: |
@@ -71,46 +69,25 @@ jobs:
       - name: Copiar aplicação para iOS
         run: npx cap sync ios
 
-      - name: Verificar projeto iOS
-        run: |
-          echo "Projeto iOS criado:"
-          ls -la ios
-
-      - name: Instalar CocoaPods
+      - name: Instalar dependências iOS
         run: |
           cd ios/App
           pod install
 
-      - name: Gerar arquivo IPA
+      - name: Compilar projeto iOS
         run: |
           cd ios/App
+
           xcodebuild \
             -workspace App.xcworkspace \
             -scheme App \
-            -configuration Release \
-            -sdk iphoneos \
-            -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            archive \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            build \
             CODE_SIGNING_ALLOWED=NO
 
-          xcodebuild \
-            -exportArchive \
-            -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -exportPath "$RUNNER_TEMP/export" \
-            -exportOptionsPlist <(cat <<'EOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-              <key>method</key>
-              <string>development</string>
-          </dict>
-          </plist>
-          EOF
-          )
-
-      - name: Disponibilizar IPA
+      - name: Disponibilizar projeto iOS
         uses: actions/upload-artifact@v4
         with:
-          name: agroceres-binova-ipa
-          path: ${{ runner.temp }}/export/*.ipa
+          name: agroceres-binova-ios
+          path: ios/App/build
