@@ -1,0 +1,111 @@
+name: Build iOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configurar Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+
+      - name: Criar package.json
+        run: npm init -y
+
+      - name: Instalar Capacitor
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/ios
+
+      - name: Preparar aplicação web
+        run: |
+          rm -rf www
+          mkdir -p www
+
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name "www" \
+            ! -name "android" \
+            ! -name "ios" \
+            ! -name ".git" \
+            ! -name ".github" \
+            -exec cp -r {} www/ \;
+
+      - name: Criar configuração do Capacitor
+        run: |
+          cat > capacitor.config.ts <<'EOF'
+          import type { CapacitorConfig } from '@capacitor/cli';
+
+          const config: CapacitorConfig = {
+            appId: 'br.com.agroceres.binova',
+            appName: 'Agroceres Binova',
+            webDir: 'www',
+            bundledWebRuntime: false
+          };
+
+          export default config;
+          EOF
+
+      - name: Remover iOS anterior
+        run: rm -rf ios
+
+      - name: Criar projeto iOS
+        run: npx cap add ios
+
+      - name: Copiar aplicação para iOS
+        run: npx cap sync ios
+
+      - name: Verificar projeto iOS
+        run: |
+          echo "Projeto iOS criado:"
+          ls -la ios
+
+      - name: Instalar CocoaPods
+        run: |
+          cd ios/App
+          pod install
+
+      - name: Gerar arquivo IPA
+        run: |
+          cd ios/App
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            archive \
+            CODE_SIGNING_ALLOWED=NO
+
+          xcodebuild \
+            -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist <(cat <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>development</string>
+          </dict>
+          </plist>
+          EOF
+          )
+
+      - name: Disponibilizar IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: agroceres-binova-ipa
+          path: ${{ runner.temp }}/export/*.ipa
