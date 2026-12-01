@@ -47,17 +47,13 @@ jobs:
 
       - name: Criar configuração do Capacitor
         run: |
-          cat > capacitor.config.ts <<'EOF'
-          import type { CapacitorConfig } from '@capacitor/cli';
-
-          const config: CapacitorConfig = {
-            appId: 'br.com.agroceres.binova',
-            appName: 'Agroceres Binova',
-            webDir: 'www',
-            bundledWebRuntime: false
-          };
-
-          export default config;
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "br.com.agroceres.binova",
+            "appName": "Agroceres Binova",
+            "webDir": "www",
+            "bundledWebRuntime": false
+          }
           EOF
 
       - name: Remover iOS anterior
