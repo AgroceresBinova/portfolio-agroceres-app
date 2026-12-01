@@ -56,15 +56,13 @@ jobs:
         run: rm -rf ios
 
       - name: Criar projeto iOS
-        run: npx cap add ios
+        run: npx cap add ios --packagemanager SPM
 
       - name: Copiar aplicação para iOS
         run: npx cap sync ios
 
-      - name: Instalar dependências iOS
-        run: |
-          cd ios/App
-          pod install --repo-update
+      - name: Sincronizar projeto iOS
+        run: npx cap sync ios
 
       - name: Compilar projeto iOS
         run: |
