@@ -311,6 +311,71 @@ em,i{font-style:italic}
 .glgpd svg{width:18px;height:18px;stroke:var(--verde);flex:none}
 body.locked{overflow:hidden}
 
+/* Compatibilidade */
+.cpgo{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--limao);background:var(--suave);color:var(--verde)}
+.cpgo > svg{width:22px;height:22px;flex:none}
+.cpgo span{flex:1;line-height:1.2}
+.cpgo b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.cpgo small{font-size:12px;color:var(--cinza)}
+.cpbox{display:grid;gap:12px}
+.search.cps{margin-top:0}
+.cpx{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:none;background:#e9efe9;color:var(--cinza);display:none;align-items:center;justify-content:center}
+.cpx svg{width:14px;height:14px;position:static;transform:none;stroke:currentColor}
+.cpchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cpchips::-webkit-scrollbar{display:none}
+.cpchips button{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--linha);background:#fff;font-weight:700;font-size:13px;color:var(--texto)}
+.cpchips button svg{width:15px;height:15px}
+.cpchips button b{background:#eef2ee;border-radius:999px;padding:1px 7px;font-size:11.5px}
+.cpchips button.c svg{stroke:#1e8a3c}.cpchips button.m svg{stroke:#c98a00}.cpchips button.i svg{stroke:#c0392b}
+.cpchips button.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.cpchips button.on svg{stroke:#fff}
+.cpchips button.on b{background:rgba(255,255,255,.2)}
+.cpsel{font-family:inherit;font-size:15px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;color:var(--texto);width:100%}
+.cpinfo{font-size:12.5px;color:var(--cinza);font-weight:600}
+.cplist{display:grid;gap:8px;padding:2px}
+.cprow{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:#fff;border:1px solid var(--linha);border-left:5px solid #1e8a3c}
+.cprow.m{border-left-color:#e0a400}.cprow.i{border-left-color:#d9534f}
+.cpn{flex:1;min-width:0}
+.cpn b{display:block;font-size:15px;color:#111;line-height:1.25}
+.cpn b mark{background:#e3f3cf;color:inherit;border-radius:2px;padding:0}
+.cpn span{font-size:12px;color:var(--cinza)}
+.cpst{flex:none;display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;max-width:150px;line-height:1.1}
+.cpst svg{width:15px;height:15px;flex:none}
+.cpst.c{background:#e6f5ea;color:#1e7a36}.cpst.c svg{stroke:#1e7a36}
+.cpst.m{background:#fff4d6;color:#9a6b00}.cpst.m svg{stroke:#9a6b00}
+.cpst.i{background:#fde8e7;color:#b03227}.cpst.i svg{stroke:#b03227}
+.cpempty{text-align:center;padding:22px 14px;border:1.5px dashed var(--linha);border-radius:14px}
+.cpempty svg{width:34px;height:34px;stroke:var(--limao);margin:0 auto 6px}
+.cpempty b{display:block;color:var(--verde)}
+.cpempty span{font-size:13px;color:var(--cinza)}
+.cpleg{display:grid;gap:6px;font-size:12.5px;padding:10px 12px;background:#fafcf9;border-radius:12px}
+.cpleg span{display:flex;align-items:center;gap:6px}
+.cpleg svg{width:15px;height:15px;flex:none}
+.cpleg .c svg{stroke:#1e8a3c}.cpleg .m svg{stroke:#c98a00}.cpleg .i svg{stroke:#c0392b}
+.cpleg b{margin-right:2px}
+
+/* Leitor de PDF */
+#pdfv{position:fixed;inset:0;z-index:90;background:#2c302d;display:flex;flex-direction:column}
+.pvbar{display:flex;align-items:center;gap:6px;padding:10px 10px;padding-top:max(10px,env(safe-area-inset-top));background:#fff;border-bottom:3px solid var(--verde)}
+.pvb{width:40px;height:40px;border-radius:12px;border:1px solid var(--linha);background:#fff;color:var(--verde);display:flex;align-items:center;justify-content:center;flex:none}
+.pvb svg{width:20px;height:20px}
+.pvb.sh{background:var(--verde);border-color:var(--verde);color:#fff}
+.pvt{flex:1;min-width:0;line-height:1.15}
+.pvt b{display:block;font-size:14px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvt span{font-size:12px;color:var(--cinza);font-weight:600}
+.pvbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pvbody.z{align-items:flex-start}
+.pvpg{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35);flex:none;position:relative;display:flex;align-items:center;justify-content:center}
+.pvpg span{color:#bbb;font-weight:800;font-size:22px}
+.pvpg canvas{display:block}
+.pvload{color:#fff;text-align:center;margin:auto;font-weight:600;font-size:15px}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--limao);margin:0 auto 12px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+body.pvopen{overflow:hidden}
+.btn.alt{background:var(--limao);border-color:var(--limao);color:#fff}
+.actions.one{grid-template-columns:1fr}
+#pdfv canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+
 /* Vídeos */
 .vids{display:grid;gap:18px}
 @media (min-width:760px){.vids.multi{grid-template-columns:1fr 1fr}}
@@ -405,7 +470,14 @@ const FOLDERS = {
   "agpreparo": "folders/agPreparo.pdf",
   "agultrabio": "folders/agUltraBio.pdf",
   "kit-gammon-up": "folders/Kit-Gammon-UP.pdf",
+  "full-p": "folders/Full-P.pdf",
   "agplus": [ {label:"Soja", url:"folders/agPlus-Soja.pdf"}, {label:"Cana", url:"folders/agPlus-Cana.pdf"} ]
+};
+const APRES = {            // apresentações comerciais (PDF)
+  "agnexmmon-pro": "apresentacoes/Apresentacao-agNexmmon-Pro.pdf",
+  "agbti": "apresentacoes/Apresentacao-agBTI.pdf",
+  "kit-gammon-controle": "apresentacoes/Apresentacao-Kit-Gammon-Controle.pdf",
+  "agultrabio": "apresentacoes/Apresentacao-agUltraBio.pdf"
 };
 const VIDEO_EMBED = true;   // true na versão APK: o vídeo toca dentro do app
 const VIDEOS = {            // link do YouTube (ou lista de {label,url} quando houver mais de um)
@@ -445,6 +517,10 @@ const I = {
   check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
   doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
   down:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  minus:'<path d="M6 12h12"/>',
+  plus:'<path d="M12 6v12M6 12h12"/>',
+  slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
   share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>',
   ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
   play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
@@ -473,7 +549,7 @@ const LINHAS = [
 /* ---------- Produtos (conteúdo dos folders) ---------- */
 const P = [
 {
-  id:"kit-gammon-controle", linha:"biologicos",
+  id:"kit-gammon-controle", linha:"biologicos", compat:"COMPAT_KIT",
   nome:'Kit Gammon <span style="font-size:.55em;font-weight:800;letter-spacing:.02em">CONTROLE</span>', nomeTxt:"Kit Gammon Controle",
   cat:"Kit biológico · doenças e nematoides",
   resumo:"agBest + Multi T: 7 espécies de microrganismos contra doenças de solo e nematoides.",
@@ -551,7 +627,7 @@ const P = [
   resumo:"Bacillus thuringiensis para o controle do complexo de lagartas.",
   slogan:"Você no controle da lagarta!",
   micro:{t:"Microrganismo", d:"<i>Bacillus thuringiensis</i>"},
-  img:"img/bti_hero.webp", thumb:"img/bti_pack.webp", img2:"img/bti_pack.webp",
+  img:"img/bti_hero.webp", thumb:"img/bti_hero.webp",
   alvos:[
     {n:"Lagarta-do-cartucho", c:"Spodoptera frugiperda"},
     {n:"Lagarta-falsa-medideira", c:"Chrysodeixis includens; sinônimo: Pseudoplusia includens"},
@@ -621,6 +697,22 @@ const P = [
     {t:"Maior lucratividade", i:"money", d:"Maior produtividade e retorno sobre o investimento."},
     {t:"Sustentabilidade", i:"sprout", d:"Plantas mais fortes e sistemas mais sustentáveis."}
   ]
+},
+
+{
+  id:"full-p", linha:"biologicos",
+  nome:'Full-P', nomeTxt:"Full-P",
+  cat:"Bioinoculante",
+  resumo:"Azospirillum, Pseudomonas e Bacillus megaterium: libera para a planta o fósforo imobilizado no solo.",
+  slogan:"Maior eficiência nutricional",
+  micro:{t:"Microrganismos", d:"<i>Azospirillum brasilense</i>, <i>Pseudomonas fluorescens</i> e <i>Bacillus megaterium</i>"},
+  img:"img/kitup_fullp.webp", thumb:"img/kitup_fullp.webp",
+  sobre:["O <b>Full-P</b> disponibiliza à planta o fósforo imobilizado no solo, aumentando a eficiência da adubação fosfatada, potencializando a absorção de nutrientes e proporcionando maior retorno sobre o investimento.",
+         "O Full-P também faz parte do <a href=\"#kit-gammon-up\" style=\"color:var(--verde);font-weight:700\">Kit Gammon UP</a>, junto com o Multi T."],
+  composicao:[
+    {prod:"Microrganismos", itens:[["Azospirillum brasilense",""],["Pseudomonas fluorescens",""],["Bacillus megaterium",""]]}
+  ],
+  esperar:["Promoção de crescimento radicular (fitormônios)","Aumento da absorção de água e nutrientes","Solubilização do fósforo retido ao cálcio, alumínio e ferro (ácidos orgânicos)","Mineralização do fósforo presente na matéria orgânica (enzimas)","Maior produtividade da cultura"]
 },
 
 /* ===================== NUTRIÇÃO ===================== */
@@ -892,7 +984,7 @@ function vProduto(p){
 
   if(p.sobre) add('sobre','Sobre', head('target','Sobre o produto') + p.sobre.map(t=>`<p class="txt">${t}</p>`).join(''));
 
-  if(p.composicao) add('composicao','Composição', head(p.linha==='biologicos'?'micro':'leaf','Composição', p.linha==='biologicos'?'Microrganismos e cepas de cada produto do kit':'') +
+  if(p.composicao) add('composicao','Composição', head(p.linha==='biologicos'?'micro':'leaf','Composição', (p.linha==='biologicos'&&p.composicao.length>1)?'Microrganismos e cepas de cada produto do kit':'') +
     `<div class="comp">${p.composicao.map(c=>`<div class="card"><h4>${c.prod}${c.tag?`<small>${c.tag}</small>`:''}</h4>${c.img?`<div class="cimg"><img src="${c.img}" alt="" loading="lazy"></div>`:''}${c.desc?`<p class="cdesc">${c.desc}</p>`:''}<ul>${c.itens.map(i=>c.plain?`<li><b style="color:#111">${i[0]}</b><span>${i[1]}</span></li>`:`<li><i>${i[0]}</i><span>${i[1]}</span></li>`).join('')}</ul>${c.vant?`<div class="cvant"><b>Vantagens</b><ul class="chk">${c.vant.map(v=>`<li><span>${v}</span></li>`).join('')}</ul></div>`:''}</div>`).join('')}</div>`);
 
   if(p.galeria) add('culturas','Culturas', head('sprout','Culturas') + `<div class="gal">${p.galeria.map(g=>`<div class="card"><img src="${g.img}" alt="${esc(g.t)}" loading="lazy"><b>${g.t}</b></div>`).join('')}</div>`);
@@ -966,6 +1058,8 @@ function vProduto(p){
           <button class="btn solid" data-dl="${p.id}">${ic('share',2)} Compartilhar folder</button>
           <button class="btn" data-open="${p.id}">${ic('doc',2)} Abrir folder</button>
         </div>`}
+        ${p.compat?`<a class="cpgo" href="#compat-${p.id}">${ic('search',2.2)}<span><b>Tabela de compatibilidade</b><small>Consulte defensivos e produtos para mistura</small></span>${ic('chev',2.2)}</a>`:''}
+        ${APRES[p.id]?`<div class="actions one"><button class="btn solid alt" data-open="ap:${p.id}">${ic('slides',2)} Abrir apresentação</button></div>`:''}
       </div>
       <div class="pimg ${p.wide?'wide':''}"><img src="${p.img}" alt="${esc(p.nomeTxt)}"></div>
     </section>
@@ -1035,27 +1129,31 @@ function vBinova(){
 let DL=null;
 try{ if(window.claude && claude.use) claude.use('downloads').then(d=>{DL=d;}).catch(()=>{}); }catch(e){}
 function folderOf(key){
-  const [id,k]=key.split('|'); let f=FOLDERS[id], label='';
+  let map=FOLDERS, tipo='Folder';
+  if(key.startsWith('ap:')){ map=APRES; tipo='Apresentação'; key=key.slice(3); }
+  const [id,k]=key.split('|'); let f=map[id], label='';
   if(Array.isArray(f)){ const it=f[+k||0]; f=it&&it.url; label=it?' - '+it.label:''; }
-  return {id, url:f, label};
+  return {id, url:f, label, tipo};
 }
+function loadBin(u){ return fetch(u).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).catch(()=>new Promise((ok,no)=>{ const x=new XMLHttpRequest(); x.open('GET',u); x.responseType='arraybuffer'; x.onload=()=>(x.status===200||x.status===0)&&x.response?ok(x.response):no(); x.onerror=no; x.send(); })); }
 /* Compartilhar folder: abre a folha de compartilhamento do aparelho (WhatsApp, e-mail…) */
 function b64(buf){ let s='', b=new Uint8Array(buf); for(let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); }
 async function baixar(key){
+  if(String(key).startsWith('ap:')) return; // apresentações: somente visualização
   const fo=folderOf(key), id=fo.id, url=fo.url, p=P.find(x=>x.id===id);
-  if(!url){ toast('Folder ainda não disponível.'); return; }
-  const fname=('Folder '+p.nomeTxt+fo.label.replace(' - ',' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.pdf';
-  const titulo='Folder '+p.nomeTxt+fo.label.replace(' - ',' ')+' — Agroceres Binova';
+  if(!url){ toast(fo.tipo+' ainda não disponível.'); return; }
+  const fname=(fo.tipo+' '+p.nomeTxt+fo.label.replace(' - ',' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.pdf';
+  const titulo=fo.tipo+' '+p.nomeTxt+fo.label.replace(' - ',' ')+' — Agroceres Binova';
   let buf;
-  const load=u=>fetch(u).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).catch(()=>new Promise((ok,no)=>{ const x=new XMLHttpRequest(); x.open('GET',u); x.responseType='arraybuffer'; x.onload=()=>(x.status===200||x.status===0)&&x.response?ok(x.response):no(); x.onerror=no; x.send(); }));
-  try{ toast('Preparando o folder…'); buf=await load(url); }
-  catch(e){ toast('Não foi possível carregar o folder.'); return; }
+  const load=loadBin;
+  try{ toast('Preparando '+(fo.tipo==='Folder'?'o folder':'a apresentação')+'…'); buf=await load(url); }
+  catch(e){ toast('Não foi possível carregar o arquivo.'); return; }
   // 1) App Android (Capacitor: plugins Share + Filesystem)
   const C=window.Capacitor, PL=C&&C.Plugins;
   if(PL && PL.Share && PL.Filesystem){
     try{
       const w=await PL.Filesystem.writeFile({path:fname, data:b64(buf), directory:'CACHE'});
-      await PL.Share.share({title:titulo, text:titulo, files:[w.uri], dialogTitle:'Compartilhar folder'});
+      await PL.Share.share({title:titulo, text:titulo, files:[w.uri], dialogTitle:'Compartilhar '+fo.tipo.toLowerCase()});
       return;
     }catch(e){ if(/cancel/i.test(String(e&&e.message||e))) return; }
   }
@@ -1076,10 +1174,125 @@ async function baixar(key){
   toast('Folder salvo. Envie pelo WhatsApp a partir dos seus arquivos.');
 }
 function abrir(key){
-  const url=folderOf(key).url;
-  if(!url){ toast('Folder ainda não disponível.'); return; }
-  const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+  const fo=folderOf(key), p=P.find(x=>x.id===fo.id);
+  if(!fo.url){ toast(fo.tipo+' ainda não disponível.'); return; }
+  abrirPDF(fo.url, fo.tipo+' · '+p.nomeTxt+fo.label.replace(' - ',' '), key);
 }
+
+/* ---------- Tabela de compatibilidade ---------- */
+const CPST={c:{t:'Compatível',i:'check'},m:{t:'Moderadamente compatível',i:'alert'},i:{t:'Incompatível',i:'close'}};
+const CPTIPOS=[['','Todos os tipos'],['Fungicida','Fungicidas'],['Herbicida','Herbicidas'],['Inseticida','Inseticidas'],['Acaricida','Acaricidas'],['Nematicida','Nematicidas'],['Bactericida','Bactericidas'],['Tratamento de sementes','Tratamento de sementes'],['Biológico','Biológicos'],['outros','Outros']];
+function compatBlock(p){
+  const D=window[p.compat]||[]; const cnt=k=>D.filter(r=>r[2]===k).length;
+  return head('search','Tabela de compatibilidade','Kit Gammon Controle × defensivos e produtos') + `
+  <div class="cpbox" data-src="${p.compat}">
+    <div class="search cps">${ic('search',2)}<input id="cpq" type="search" placeholder="Digite o ingrediente ativo…" autocomplete="off"><button class="cpx" id="cpx" aria-label="Limpar">${ic('close',2.4)}</button></div>
+    <div class="cpchips" id="cpchips">
+      <button class="on" data-f="">Todos <b>${D.length}</b></button>
+      <button data-f="c" class="c">${ic('check',2)} Compatível <b>${cnt('c')}</b></button>
+      <button data-f="m" class="m">${ic('alert',2)} Moderado <b>${cnt('m')}</b></button>
+      <button data-f="i" class="i">${ic('close',2.4)} Incompatível <b>${cnt('i')}</b></button>
+    </div>
+    <select id="cpt" class="cpsel">${CPTIPOS.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>
+    <div class="cpinfo" id="cpinfo"></div>
+    <div class="cplist" id="cplist"></div>
+    <div class="cpleg"><span class="c">${ic('check',2)}<b>Compatível</b> pode ser usado na mesma calda</span><span class="m">${ic('alert',2)}<b>Moderado</b> usar com cautela</span><span class="i">${ic('close',2.4)}<b>Incompatível</b> não misturar</span></div>
+    <p class="note">Fonte: Lista de Compatibilidade – Kit Gammon (Agroceres Binova). Produto não encontrado na lista? Consulte o time técnico antes de misturar.</p>
+  </div>`;
+}
+function vCompat(p){
+  return `<section class="lhead fade"><div class="kick">${esc(p.nomeTxt)}</div><h1>Compatibilidade</h1>
+    <p>Consulte se o ${esc(p.nomeTxt)} pode ser misturado com defensivos e outros produtos.</p></section>
+    <section class="sec" style="margin-top:18px">${compatBlock(p).replace(/^[\s\S]*?<div class="cpbox"/,'<div class="cpbox"')}</section>
+    <a class="btn" href="#${p.id}" style="margin-top:4px">${ic('chev',2).replace('<svg','<svg style="transform:rotate(180deg)"')} Voltar para ${esc(p.nomeTxt)}</a>${foot()}`;
+}
+function bindCompat(){
+  const box=document.querySelector('.cpbox'); if(!box) return;
+  const D=window[box.dataset.src]||[]; let f='';
+  const q=box.querySelector('#cpq'), t=box.querySelector('#cpt'), list=box.querySelector('#cplist'), info=box.querySelector('#cpinfo'), x=box.querySelector('#cpx');
+  const tipoOk=(tp,sel)=>{ if(!sel) return true; if(sel==='outros') return !/Fungicida|Herbicida|Inseticida|Acaricida|Nematicida|Bactericida|sementes|Biológico/.test(tp); return tp.includes(sel); };
+  const hl=(name,term)=>{ if(!term) return esc(name); const n=norm(name); const i=n.indexOf(term); return i<0?esc(name):esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+term.length))+'</mark>'+esc(name.slice(i+term.length)); };
+  function upd(){
+    const term=norm(q.value.trim()); x.style.display=q.value?'flex':'none';
+    const r=D.filter(d=>(!f||d[2]===f) && tipoOk(d[1],t.value) && (!term || norm(d[0]).includes(term) || (d[3]&&norm(d[3]).includes(term)) || norm(d[1]).includes(term)));
+    info.textContent = r.length===D.length ? `${D.length} itens na lista` : `${r.length} de ${D.length} itens`;
+    list.innerHTML = r.length ? r.map(d=>`<div class="cprow ${d[2]}"><div class="cpn"><b>${hl(d[0],term)}</b><span>${esc(d[1])}</span></div><div class="cpst ${d[2]}">${ic(CPST[d[2]].i,2.4)}<span>${CPST[d[2]].t}</span></div></div>`).join('')
+      : `<div class="cpempty">${ic('search',1.6)}<b>Nenhum item encontrado</b><span>${q.value?`“${esc(q.value)}” não está na lista de compatibilidade. `:''}Consulte o time técnico Agroceres Binova antes de misturar.</span></div>`;
+  }
+  q.addEventListener('input',upd); t.addEventListener('change',upd);
+  x.addEventListener('click',()=>{ q.value=''; upd(); q.focus(); });
+  box.querySelectorAll('#cpchips button').forEach(b=>b.addEventListener('click',()=>{ f=b.dataset.f; box.querySelectorAll('#cpchips button').forEach(o=>o.classList.toggle('on',o===b)); upd(); }));
+  upd();
+}
+
+/* ---------- Leitor de PDF interno (PDF.js) ---------- */
+function loadScript(src){ return new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
+async function pdfLib(){
+  if(!window.pdfjsLib){ await loadScript('lib/pdf.min.js'); }
+  pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+  return pdfjsLib;
+}
+const PV={doc:null, zoom:1, io:null, key:''};
+async function abrirPDF(url, titulo, key){
+  fecharPDF();
+  const v=document.createElement('div'); v.id='pdfv';
+  v.innerHTML=`<div class="pvbar">
+      <button class="pvb" id="pvx" aria-label="Fechar">${ic('close',2.2)}</button>
+      <div class="pvt"><b>${esc(titulo)}</b><span id="pvn">Carregando…</span></div>
+      <button class="pvb" id="pvm" aria-label="Diminuir">${ic('minus',2.2)}</button>
+      <button class="pvb" id="pvp" aria-label="Aumentar">${ic('plus',2.2)}</button>
+      ${String(key).startsWith('ap:')?'':`<button class="pvb sh" id="pvs" aria-label="Compartilhar">${ic('share',2.2)}</button>`}
+    </div>
+    <div class="pvbody" id="pvbody"><div class="pvload"><div class="spin"></div>Abrindo arquivo…</div></div>`;
+  document.body.appendChild(v); document.body.classList.add('pvopen');
+  PV.key=key; PV.zoom=1;
+  v.querySelector('#pvx').onclick=fecharPDF;
+  const pvs=v.querySelector('#pvs'); if(pvs) pvs.onclick=()=>baixar(key);
+  v.querySelector('#pvm').onclick=()=>zoomPDF(-1);
+  v.querySelector('#pvp').onclick=()=>zoomPDF(1);
+  try{
+    const lib=await pdfLib(); const buf=await loadBin(url);
+    const doc=await lib.getDocument({data:new Uint8Array(buf)}).promise;
+    if(!document.getElementById('pdfv')){ doc.destroy(); return; }
+    PV.doc=doc;
+    const p1=await doc.getPage(1); const vp=p1.getViewport({scale:1}); PV.ratio=vp.height/vp.width;
+    montarPaginas();
+  }catch(e){
+    const b=document.getElementById('pvbody'); if(b) b.innerHTML=`<div class="pvload">Não foi possível abrir o arquivo.${String(key).startsWith('ap:')?'':`<br><button class="btn solid" style="margin-top:14px" onclick="baixar('${key}')">${ic('share',2)} Compartilhar</button>`}</div>`;
+  }
+}
+function montarPaginas(){
+  const body=document.getElementById('pvbody'); if(!body||!PV.doc) return;
+  const n=PV.doc.numPages, w=Math.min(body.clientWidth-24, 1100)*PV.zoom;
+  body.classList.toggle('z', PV.zoom>1);
+  body.innerHTML=Array.from({length:n},(_,i)=>`<div class="pvpg" data-n="${i+1}" style="width:${w}px;height:${w*PV.ratio}px"><span>${i+1}</span></div>`).join('');
+  document.getElementById('pvn').textContent='1 / '+n;
+  if(PV.io) PV.io.disconnect();
+  PV.io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ renderPg(en.target); PV.io.unobserve(en.target); } }),{root:body, rootMargin:'800px 0px'});
+  body.querySelectorAll('.pvpg').forEach(el=>PV.io.observe(el));
+  body.onscroll=()=>{ const mid=body.scrollTop+body.clientHeight/2; let cur=1; body.querySelectorAll('.pvpg').forEach(el=>{ if(el.offsetTop<=mid) cur=+el.dataset.n; }); document.getElementById('pvn').textContent=cur+' / '+n; };
+}
+async function renderPg(el){
+  try{ const pg=await PV.doc.getPage(+el.dataset.n); const w=parseFloat(el.style.width);
+    const dpr=Math.min(window.devicePixelRatio||1, 2.5); const base=pg.getViewport({scale:1});
+    const vp=pg.getViewport({scale:(w/base.width)*dpr});
+    const c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); c.style.width=w+'px'; c.style.height=(w*base.height/base.width)+'px';
+    await pg.render({canvasContext:c.getContext('2d'), viewport:vp}).promise;
+    el.innerHTML=''; el.appendChild(c); el.style.height='auto';
+  }catch(e){}
+}
+function zoomPDF(d){
+  if(!PV.doc) return; const body=document.getElementById('pvbody');
+  const rel=body.scrollTop/(body.scrollHeight||1);
+  PV.zoom=Math.max(1, Math.min(3, PV.zoom+(d>0?0.5:-0.5)));
+  montarPaginas(); body.scrollTop=rel*body.scrollHeight;
+}
+function fecharPDF(){
+  const v=document.getElementById('pdfv'); if(v) v.remove();
+  document.body.classList.remove('pvopen');
+  if(PV.io) PV.io.disconnect(); if(PV.doc){ try{PV.doc.destroy();}catch(e){} } PV.doc=null;
+}
+window.addEventListener('hashchange',fecharPDF);
 document.addEventListener('click',e=>{
   const d=e.target.closest('[data-dl]'); if(d){ e.preventDefault(); baixar(d.dataset.dl); return; }
   const o=e.target.closest('[data-open]'); if(o){ e.preventDefault(); abrir(o.dataset.open); return; }
@@ -1153,6 +1366,8 @@ const SEMPRE = [
   {p:"agsolucao-evolution", t:"Misturas de tanque", d:"Evita grumos e reações em caldas com vários produtos."},
   {p:"agpreparo", t:"Antes e depois das aplicações", d:"Limpeza e descontaminação do pulverizador."}
 ];
+const COMPAT_KIT = [["2,4-D Dimetilamina + Ácido 2,4-D","Herbicida","c","2-4 D dimetilalamina + ácido de 2-4D"],["Abamectina","Inseticida / Acaricida","i"],["Abamectina + Tiametoxam","Inseticida / Acaricida","c","Abametina + Tiametoxam"],["Acefato","Inseticida","i"],["Acetamiprido","Inseticida","c"],["Amicarbazona","Herbicida","c"],["Atrazina","Herbicida","c"],["Azadiractina","Inseticida / Acaricida","c"],["Azokop (Azospirillum brasilense)","Biológico / Inoculante","c"],["Azoxistrobina","Fungicida","c"],["Azoxistrobina + Ciproconazol","Fungicida","c"],["Azoxistrobina + Difenoconazol","Fungicida","m"],["Azoxistrobina + Flutriafol","Fungicida","c","Azoxistrobina + Flutriazol"],["Azoxistrobina + Metalaxil + Fludioxonil","Fungicida","c"],["Bentazone","Herbicida","c"],["Bentazone + Imazamox","Herbicida","c"],["Bifentrina","Inseticida / Acaricida","c"],["Boscalida","Fungicida","c"],["Cadusafós","Inseticida / Nematicida","i"],["Captana","Fungicida","i"],["Carbendazim","Fungicida","c"],["Carbofurano","Inseticida / Nematicida","i"],["Carbosulfano","Inseticida / Acaricida","c"],["Carfentrazone-Ethyl","Herbicida","c"],["Casugamicina","Fungicida / Bactericida","m"],["Cipermetrina","Inseticida","i"],["Ciproconazol","Fungicida","c"],["Clethodim","Herbicida","c"],["Clethodim + Fenoxaprop-P-Ethyl","Herbicida","c","Clethodim + Fenoxaprop-P-Ethy"],["Clomazona","Herbicida","c"],["Clorantraniliprole","Inseticida","c"],["Clorantraniliprole + Lambda-Cialotrina","Inseticida","c"],["Cloretos de Etilbenzalcônicos e Cloretos de Benzalcônicos","Desinfetante / Bactericida","i"],["Cloridrato de Propamocarbe","Fungicida","c"],["Cloridrato de Propamocarbe + Fluopicolide","Fungicida","c"],["Clorimurom Etílico","Herbicida","c"],["Clorotalonil","Fungicida","c"],["Clorpirifós","Inseticida","m"],["Deltametrina","Inseticida","c"],["Diafentiuron","Inseticida / Acaricida","c"],["Dicloreto de Paraquate","Herbicida","m"],["Diclosulam","Herbicida","c"],["Difenoconazol","Fungicida","i","Difenoconazole"],["Dimethomorph","Fungicida","c"],["Dimoxistrobina + Boscalida","Fungicida","c"],["Diuron","Herbicida","c"],["Diuron + Dicloreto de Paraquate","Herbicida","c"],["Diuron + Hexazinona","Herbicida","c"],["Epoxiconazol + Piraclostrobina","Fungicida","i"],["Espinosade","Inseticida","c"],["Etefom","Regulador de crescimento","c"],["Fenoxaprop-P-Ethyl","Herbicida","c","Fenoxaprop-P-Ethy"],["Fenoxaprope-P-Etílico + Cletodim","Herbicida","c","Fenoxaprope-P-Etílico+Cletodim"],["Fipronil","Inseticida","c"],["Fipronil + Alfacipermetrina","Inseticida","c","Fipronil+Alfacipermetrina"],["Fipronil + Tiofanato Metílico + Piraclostrobina","Inseticida + Fungicida","c","Fipronil +Tiofanato Metílico +Piraclostrobina"],["Fluasifope-P-Butílico","Herbicida","c"],["Fluazinam","Fungicida / Nematicida","c"],["Flubendiamida","Inseticida","c"],["Fludioxonil + Metalaxil-M","Fungicida","c","Fludioxonil+Metalaxil M"],["Fluensulfona","Nematicida","c"],["Flumioxazin","Herbicida","c"],["Flutolanil","Fungicida","c"],["Fomesafen","Herbicida","c"],["Glifosato","Herbicida","c"],["Glifosato – Sal de Isopropilamina","Herbicida","m"],["Haloxifope-P-Metílico","Herbicida","c"],["Hexythiazox","Acaricida","c"],["Hidróxido de Cobre","Fungicida / Bactericida","m"],["Hidróxido de Fentina","Fungicida","i"],["Imazapique","Herbicida","c"],["Imazethapyr","Herbicida","c"],["Imidacloprido","Inseticida","c"],["Indoxacarbe","Inseticida","c"],["Ipconazol + Tiram","Fungicida","m","Ipconazol+Tiram"],["Iprodiona","Fungicida","i"],["Isoxaflutol","Herbicida","c","Isoxafluto"],["Lambda-Cialotrina","Inseticida","c","Lambda Cilotrina"],["Lufenuron","Inseticida","c"],["Mancozebe","Fungicida","i"],["Mancozebe + Azoxistrobina","Fungicida","i"],["Mancozebe + Famoxadona","Fungicida","m"],["Metalaxil + Fludioxonil","Fungicida","i"],["Metalaxil + Mancozebe","Fungicida","c"],["Metamitrona","Herbicida","i"],["Metconazol","Fungicida","c"],["Methamidophos","Inseticida","c"],["Metiram + Piraclostrobina","Fungicida","m"],["Metomil","Inseticida","c"],["Metominostrobina + Tebuconazol","Fungicida","c"],["Metribuzin","Herbicida","c"],["Metsulfurom-Metílico","Herbicida","c","Metsulforon-Metílico"],["MSMA","Herbicida","c","Msma"],["Novalurom","Inseticida","c"],["Oxicloreto de cobre","Fungicida / Bactericida","i"],["Pencycuron","Fungicida","c"],["Picloram + 2,4-D","Herbicida","c","Picloran + 2,4D"],["Picoxistrobina + Ciproconazol","Fungicida","i","Picoxistrobina + Ciproconazole"],["Piraclostrobina","Fungicida","c"],["Piraclostrobina + Epoxiconazol","Fungicida","c"],["Piraclostrobina + Fluxapiroxade","Fungicida","c"],["Piraclostrobina + Tiofanato Metílico + Fipronil","Inseticida + Fungicida","m"],["Pirimetanil","Fungicida","c"],["Piriproxifem + Xileno","Inseticida","c"],["Piritiobaque Sódico","Herbicida","c"],["Procimidona","Fungicida","i"],["Profenofós + Lufenuron","Inseticida","c"],["Prometrina","Herbicida","c"],["Propiconazol + Ciproconazol","Fungicida","c"],["Protioconazol + Trifloxistrobina","Fungicida","c"],["Quelato de Cobre","Fertilizante / Micronutriente","i"],["Rizokop (Bradyrhizobium japonicum)","Biológico / Inoculante","c"],["S-Metolacloro","Herbicida","c"],["Setoxidim","Herbicida","c"],["Sulfentrazona","Herbicida","c"],["Tebuconazol","Fungicida","c"],["Tepraloxidim","Herbicida","c"],["Tetraconazol","Fungicida","i"],["Thiamethoxam + Lambda-Cialotrina","Inseticida","c"],["Thiram + Carboxina + Etileno Glicol","Fungicida / Tratamento de sementes","i"],["Tiabendazol + Metalaxil + Fludioxonil","Fungicida / Tratamento de sementes","c"],["Tiametoxam","Inseticida","c"],["Tifluzamida","Fungicida","c"],["Tiofanato Metílico","Fungicida","i","Tiofanato de Metílico"],["Tiofanato Metílico + Fluazinam","Fungicida","c"],["Tiram + Carbendazim","Fungicida / Tratamento de sementes","i"],["Triadimenol + Imidacloprido","Fungicida + Inseticida","i"],["Trifloxistrobina + Ciproconazol","Fungicida","c"],["Trifloxistrobina + Tebuconazol","Fungicida","i"]];
+window.COMPAT_KIT = COMPAT_KIT;
 const LCOR = {biologicos:"#006833", nutricao:"#86C343", adjuvantes:"#5f8f73"};
 
 /* Ilustração da planta por estádio */
@@ -1325,12 +1540,13 @@ function render(){
   else if(h==='manejo'){ html=vManejoHome(); crumb='Manejo'; }
   else if(h.startsWith('manejo-') && MANEJO[h.slice(7)]){ html=vManejo(h.slice(7)); crumb='Manejo · '+MANEJO[h.slice(7)].nome; tab='manejo'; }
   else if(l){ html=vLinha(l); crumb=l.nome; }
+  else if(h.startsWith('compat-') && P.find(x=>x.id===h.slice(7) && x.compat)){ const cp=P.find(x=>x.id===h.slice(7)); html=vCompat(cp); crumb='Compatibilidade'; tab=cp.linha; }
   else if(p){ html=vProduto(p); crumb=LINHAS.find(x=>x.id===p.linha).nome; tab=p.linha; }
   else { html=vHome(); tab='inicio'; }
   app.innerHTML=html; $('#crumb').textContent=crumb;
   $('#back').classList.toggle('on', h!=='inicio');
   $('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" class="${t[0]===tab?'on':''}">${ic(t[2],1.8)}${t[1]}</a>`).join('');
-  bindSearch(); window.scrollTo(0,0);
+  bindSearch(); bindCompat(); window.scrollTo(0,0);
   if(hist[hist.length-1]!==h) hist.push(h);
 }
 $('#back').addEventListener('click',()=>{
@@ -1427,19 +1643,6 @@ async function iniciar(){
 
 window.addEventListener('hashchange',()=>{ if(!document.body.classList.contains('locked')) render(); });
 iniciar();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js')
-            .then(function () {
-                console.log('Service Worker registrado');
-            })
-            .catch(function (error) {
-                console.error('Erro ao registrar Service Worker:', error);
-            });
-    });
-}
 </script>
 </body>
 </html>
