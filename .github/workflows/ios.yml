@@ -45,14 +45,15 @@ jobs:
             ! -name ".github" \
             -exec cp -r {} www/ \;
 
-      - name: Criar configuração do Capacitor
+            - name: Criar configuração do Capacitor
         run: |
+          rm -f capacitor.config.ts
+
           cat > capacitor.config.json <<'EOF'
           {
-            "appId": "br.com.agroceres.binova",
-            "appName": "Agroceres Binova",
-            "webDir": "www",
-            "bundledWebRuntime": false
+            "appId": "br.com.agroceresbinova.portfolio",
+            "appName": "Portfolio Agroceres Binova",
+            "webDir": "www"
           }
           EOF
 
