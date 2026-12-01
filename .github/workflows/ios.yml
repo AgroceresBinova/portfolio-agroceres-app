@@ -64,7 +64,7 @@ jobs:
       - name: Instalar dependências iOS
         run: |
           cd ios/App
-          pod install
+          pod install --repo-update
 
       - name: Compilar projeto iOS
         run: |
