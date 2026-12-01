@@ -1428,5 +1428,18 @@ async function iniciar(){
 window.addEventListener('hashchange',()=>{ if(!document.body.classList.contains('locked')) render(); });
 iniciar();
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js')
+            .then(function () {
+                console.log('Service Worker registrado');
+            })
+            .catch(function (error) {
+                console.error('Erro ao registrar Service Worker:', error);
+            });
+    });
+}
+</script>
 </body>
 </html>
