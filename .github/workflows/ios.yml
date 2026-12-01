@@ -17,11 +17,6 @@ jobs:
         with:
           node-version: 24
 
-      - name: Configurar Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.2"
-
       - name: Criar package.json
         run: npm init -y
 
@@ -45,7 +40,7 @@ jobs:
             ! -name ".github" \
             -exec cp -r {} www/ \;
 
-            - name: Criar configuração do Capacitor
+      - name: Criar configuração do Capacitor
         run: |
           rm -f capacitor.config.ts
 
