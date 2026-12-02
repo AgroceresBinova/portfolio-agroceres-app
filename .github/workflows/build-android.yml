@@ -8,7 +8,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+
+      - name: Baixar projeto
         uses: actions/checkout@v4
 
       - name: Configurar Node.js
@@ -35,10 +36,11 @@ jobs:
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/share @capacitor/filesystem
           npm install @capacitor/assets
 
-      - name: Preparar aplicação web
+      - name: Preparar aplicativo
         run: |
           rm -rf www
-          mkdir -p www
+          mkdir www
+
           rsync -av \
             --exclude='www/' \
             --exclude='android/' \
@@ -49,9 +51,10 @@ jobs:
             --exclude='package-lock.json' \
             --exclude='capacitor.config.ts' \
             ./ www/
+
           rm -f www/LEIA-ME.txt
 
-      - name: Criar configuração do Capacitor
+      - name: Configurar Capacitor
         run: |
           cat > capacitor.config.ts <<'EOF'
           import type { CapacitorConfig } from '@capacitor/cli';
@@ -69,10 +72,13 @@ jobs:
           export default config;
           EOF
 
-      - name: Adicionar plataforma Android
+      - name: Criar Android
         run: npx cap add android
 
-      - name: Aplicar bloqueio de captura de tela
+      - name: Gerar ícone e splash
+        run: npx @capacitor/assets generate --android
+
+      - name: Bloquear prints
         run: |
           cat > android/app/src/main/java/br/com/agroceresbinova/portfolio/MainActivity.java <<'EOF'
           package br.com.agroceresbinova.portfolio;
@@ -96,19 +102,16 @@ jobs:
           }
           EOF
 
-- name: Gerar ícones
-  run: npx @capacitor/assets generate --android --iconOnly
-
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Gerar APK
         run: |
           cd android
           ./gradlew assembleDebug
 
-      - name: Publicar APK
+      - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-agroceres-binova-apk-v2
+          name: portfolio-agroceres-binova-apk-v4
           path: android/app/build/outputs/apk/debug/app-debug.apk
