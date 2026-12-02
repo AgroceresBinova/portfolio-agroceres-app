@@ -112,7 +112,7 @@ jobs:
           echo "Bloqueio de captura aplicado com sucesso."
 
       - name: Copiar aplicação para Android
-        run: npx cap sync android
+        run: npx @capacitor/assets generate --android
 
       - name: Gerar APK
         run: |
