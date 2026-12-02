@@ -96,7 +96,7 @@ em,i{font-style:italic}
 @media (min-width:760px){.pgrid{grid-template-columns:repeat(4,1fr)}}
 .pcard{display:flex;flex-direction:column;overflow:hidden;transition:transform .15s}
 .pcard:active{transform:scale(.98)}
-.pcard .ph{height:150px;display:flex;align-items:center;justify-content:center;padding:12px;background:linear-gradient(180deg,#fff, #f4f8f2)}
+.pcard .ph{height:150px;display:flex;align-items:center;justify-content:center;padding:12px;background:#fff}
 .pcard .ph img{max-height:100%;width:auto;object-fit:contain}
 .pcard .pb{padding:12px 14px 14px;border-top:1px solid var(--linha)}
 .pcard .cat{color:var(--limao);font-size:10.5px}
@@ -477,8 +477,13 @@ const APRES = {            // apresentações comerciais (PDF)
   "agnexmmon-pro": "apresentacoes/Apresentacao-agNexmmon-Pro.pdf",
   "agbti": "apresentacoes/Apresentacao-agBTI.pdf",
   "kit-gammon-controle": "apresentacoes/Apresentacao-Kit-Gammon-Controle.pdf",
-  "agultrabio": "apresentacoes/Apresentacao-agUltraBio.pdf"
+  "agultrabio": "apresentacoes/Apresentacao-agUltraBio.pdf",
+  "arqplant": "apresentacoes/Apresentacao-ArqPlant.pdf"
 };
+const VIEWDOCS = {         // materiais só para visualização (sem compartilhar/baixar)
+  "arqplant": [ {label:"Caderno de resultados", url:"apresentacoes/Caderno-Resultados-ArqPlant.pdf"} ]
+};
+const soView = k => /^(ap|dv):/.test(String(k));
 const VIDEO_EMBED = true;   // true na versão APK: o vídeo toca dentro do app
 const VIDEOS = {            // link do YouTube (ou lista de {label,url} quando houver mais de um)
   "kit-gammon-controle": "https://www.youtube.com/watch?v=NbJgtMHu2-M",
@@ -1059,6 +1064,7 @@ function vProduto(p){
           <button class="btn" data-open="${p.id}">${ic('doc',2)} Abrir folder</button>
         </div>`}
         ${p.compat?`<a class="cpgo" href="#compat-${p.id}">${ic('search',2.2)}<span><b>Tabela de compatibilidade</b><small>Consulte defensivos e produtos para mistura</small></span>${ic('chev',2.2)}</a>`:''}
+        ${(VIEWDOCS[p.id]||[]).map((d,k)=>`<div class="actions one"><button class="btn solid alt" data-open="dv:${p.id}|${k}">${ic('doc',2)} Abrir ${esc(d.label.toLowerCase())}</button></div>`).join('')}
         ${APRES[p.id]?`<div class="actions one"><button class="btn solid alt" data-open="ap:${p.id}">${ic('slides',2)} Abrir apresentação</button></div>`:''}
       </div>
       <div class="pimg ${p.wide?'wide':''}"><img src="${p.img}" alt="${esc(p.nomeTxt)}"></div>
@@ -1131,7 +1137,9 @@ try{ if(window.claude && claude.use) claude.use('downloads').then(d=>{DL=d;}).ca
 function folderOf(key){
   let map=FOLDERS, tipo='Folder';
   if(key.startsWith('ap:')){ map=APRES; tipo='Apresentação'; key=key.slice(3); }
+  if(key.startsWith('dv:')){ map=VIEWDOCS; key=key.slice(3); }
   const [id,k]=key.split('|'); let f=map[id], label='';
+  if(map===VIEWDOCS){ const it=(f||[])[+k||0]; return {id, url:it&&it.url, label:'', tipo:it?it.label:'Documento'}; }
   if(Array.isArray(f)){ const it=f[+k||0]; f=it&&it.url; label=it?' - '+it.label:''; }
   return {id, url:f, label, tipo};
 }
@@ -1139,7 +1147,7 @@ function loadBin(u){ return fetch(u).then(r=>{ if(!r.ok) throw 0; return r.array
 /* Compartilhar folder: abre a folha de compartilhamento do aparelho (WhatsApp, e-mail…) */
 function b64(buf){ let s='', b=new Uint8Array(buf); for(let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); }
 async function baixar(key){
-  if(String(key).startsWith('ap:')) return; // apresentações: somente visualização
+  if(soView(key)) return; // apresentações: somente visualização
   const fo=folderOf(key), id=fo.id, url=fo.url, p=P.find(x=>x.id===id);
   if(!url){ toast(fo.tipo+' ainda não disponível.'); return; }
   const fname=(fo.tipo+' '+p.nomeTxt+fo.label.replace(' - ',' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.pdf';
@@ -1241,7 +1249,7 @@ async function abrirPDF(url, titulo, key){
       <div class="pvt"><b>${esc(titulo)}</b><span id="pvn">Carregando…</span></div>
       <button class="pvb" id="pvm" aria-label="Diminuir">${ic('minus',2.2)}</button>
       <button class="pvb" id="pvp" aria-label="Aumentar">${ic('plus',2.2)}</button>
-      ${String(key).startsWith('ap:')?'':`<button class="pvb sh" id="pvs" aria-label="Compartilhar">${ic('share',2.2)}</button>`}
+      ${soView(key)?'':`<button class="pvb sh" id="pvs" aria-label="Compartilhar">${ic('share',2.2)}</button>`}
     </div>
     <div class="pvbody" id="pvbody"><div class="pvload"><div class="spin"></div>Abrindo arquivo…</div></div>`;
   document.body.appendChild(v); document.body.classList.add('pvopen');
@@ -1258,7 +1266,7 @@ async function abrirPDF(url, titulo, key){
     const p1=await doc.getPage(1); const vp=p1.getViewport({scale:1}); PV.ratio=vp.height/vp.width;
     montarPaginas();
   }catch(e){
-    const b=document.getElementById('pvbody'); if(b) b.innerHTML=`<div class="pvload">Não foi possível abrir o arquivo.${String(key).startsWith('ap:')?'':`<br><button class="btn solid" style="margin-top:14px" onclick="baixar('${key}')">${ic('share',2)} Compartilhar</button>`}</div>`;
+    const b=document.getElementById('pvbody'); if(b) b.innerHTML=`<div class="pvload">Não foi possível abrir o arquivo.${soView(key)?'':`<br><button class="btn solid" style="margin-top:14px" onclick="baixar('${key}')">${ic('share',2)} Compartilhar</button>`}</div>`;
   }
 }
 function montarPaginas(){
