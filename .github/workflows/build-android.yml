@@ -39,7 +39,16 @@ jobs:
         run: |
           rm -rf www
           mkdir -p www
-          cp -r . www/
+          rsync -av \
+            --exclude='www/' \
+            --exclude='android/' \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='assets/' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='capacitor.config.ts' \
+            ./ www/
           rm -f www/LEIA-ME.txt
 
       - name: Criar configuração do Capacitor
