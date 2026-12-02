@@ -96,8 +96,8 @@ jobs:
           }
           EOF
 
-      - name: Gerar ícones e splash
-        run: npx @capacitor/assets generate --android
+- name: Gerar ícones
+  run: npx @capacitor/assets generate --android --iconOnly
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
