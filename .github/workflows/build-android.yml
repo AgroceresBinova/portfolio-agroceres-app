@@ -39,7 +39,7 @@ jobs:
         run: |
           rm -rf www
           mkdir -p www
-          cp -r app-portfolio/. www/
+          cp -r . www/
           rm -f www/LEIA-ME.txt
 
       - name: Criar configuração do Capacitor
