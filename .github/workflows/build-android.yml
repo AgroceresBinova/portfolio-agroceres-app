@@ -36,12 +36,11 @@ jobs:
           npm install @capacitor/assets
 
       - name: Preparar aplicação web
-  run: |
-    rm -rf www
-    mkdir -p www
-    cp -r . www/
-    rm -f www/LEIA-ME.txt
-    rm -rf www/.git www/.github www/android
+        run: |
+          rm -rf www
+          mkdir -p www
+          cp -r app-portfolio/. www/
+          rm -f www/LEIA-ME.txt
 
       - name: Criar configuração do Capacitor
         run: |
