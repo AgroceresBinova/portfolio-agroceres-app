@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -8,7 +9,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Baixar projeto
         uses: actions/checkout@v4
 
@@ -71,6 +71,9 @@ jobs:
 
           export default config;
           EOF
+
+      - name: Criar Android
+        run: npx cap add android
 
       - name: Atualizar versão do aplicativo
         run: |
