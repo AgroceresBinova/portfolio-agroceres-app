@@ -311,6 +311,47 @@ em,i{font-style:italic}
 .glgpd svg{width:18px;height:18px;stroke:var(--verde);flex:none}
 body.locked{overflow:hidden}
 
+/* Assistente IA */
+.iacard{background:linear-gradient(135deg,#006833,#0b8a45);border-color:#006833}
+.iacard h3,.iacard p{color:#fff}.iacard .ic{background:rgba(255,255,255,.15)}.iacard .ic svg{stroke:#fff}.iacard .go{color:#fff}
+.iacard .count{background:var(--limao)}
+.iabox{display:grid;gap:12px;margin-top:16px}
+.iawarn{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4;padding:10px 12px;border-radius:12px;background:#fffaeb;border:1px solid #f0d48a}
+.iawarn svg{width:18px;height:18px;stroke:#9a6b00;flex:none}
+.iachat{display:flex;flex-direction:column;gap:10px;min-height:120px}
+.iam{max-width:92%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5}
+.iam.u{align-self:flex-end;background:var(--verde);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.iam.a{align-self:flex-start;background:#f3f8ef;border:1px solid #e1ecdc;border-bottom-left-radius:4px;color:#222}
+.iam.a p{margin:0 0 6px}.iam.a p:last-child{margin-bottom:0}
+.iam.a ul{margin:2px 0 8px 18px;padding:0}.iam.a li{margin:2px 0}
+.iam.a b{color:var(--verde)}
+.iam.a i{color:var(--cinza);font-size:12.5px}
+.ialink{color:var(--verde);font-weight:800;text-decoration:underline;text-decoration-color:var(--limao);text-underline-offset:2px}
+.iadots{display:inline-flex;gap:3px;margin-right:6px;vertical-align:middle}
+.iadots i{width:6px;height:6px;border-radius:50%;background:var(--limao);animation:iad 1s infinite}
+.iadots i:nth-child(2){animation-delay:.15s}.iadots i:nth-child(3){animation-delay:.3s}
+@keyframes iad{0%,100%{opacity:.25}50%{opacity:1}}
+.iaempty{text-align:center;padding:20px 10px;color:var(--cinza);font-size:13.5px}
+.iaempty svg{width:38px;height:38px;stroke:var(--limao);margin:0 auto 6px}
+.iaempty b{display:block;color:var(--verde);font-size:17px;margin-bottom:4px}
+.iasug{display:grid;gap:8px}
+.iasug button{text-align:left;font-family:inherit;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;color:var(--texto);line-height:1.35}
+.iasug button:active{border-color:var(--limao)}
+.iaform{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:78px;background:#fff;padding:6px 0}
+.iaform textarea{flex:1;font-family:inherit;font-size:15px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--linha);outline:none;resize:none;background:#fafcf9;max-height:140px}
+.iaform textarea:focus{border-color:var(--limao);background:#fff}
+.iaform .btn{width:50px;height:50px;padding:0;border-radius:14px;flex:none}
+.iaform .btn svg{width:22px;height:22px;stroke:#fff}
+.iabar{display:flex;justify-content:space-between;gap:8px}
+.iastop,.ianew{font-family:inherit;font-size:12.5px;font-weight:700;border:none;background:none;color:var(--verde);padding:4px 0}
+.iastop{color:#c0392b}
+
+.iaoff{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 18px;margin-top:16px}
+.iaoff > svg{width:40px;height:40px;stroke:var(--limao)}
+.iaoff > b{color:var(--verde);font-size:17px}
+.iaoff span{font-size:14px;color:var(--cinza);line-height:1.45}
+.iaoff .btn{margin-top:6px}
+
 /* Compatibilidade */
 .cpgo{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--limao);background:var(--suave);color:var(--verde)}
 .cpgo > svg{width:22px;height:22px;flex:none}
@@ -481,7 +522,15 @@ const APRES = {            // apresentações comerciais (PDF)
   "arqplant": "apresentacoes/Apresentacao-ArqPlant.pdf"
 };
 const VIEWDOCS = {         // materiais só para visualização (sem compartilhar/baixar)
-  "arqplant": [ {label:"Caderno de resultados", url:"apresentacoes/Caderno-Resultados-ArqPlant.pdf"} ]
+  "arqplant": [ {label:"Caderno de resultados", url:"apresentacoes/Caderno-Resultados-ArqPlant.pdf"} ],
+  // Bulas: só visualização e NÃO entram na base da IA
+  "agbti": [ {label:"Bula agBTI", btn:"Ver bula", url:"bulas/Bula-agBTI.pdf"} ],
+  "agtecmmon": [ {label:"Bula agTecmmon", btn:"Ver bula", url:"bulas/Bula-agTecmmon.pdf"} ],
+  "agnexmmon-pro": [ {label:"Bula agNexmmon Pro", btn:"Ver bula", url:"bulas/Bula-agNexmmon-Pro.pdf"} ],
+  "kit-gammon-up": [ {label:"Bula Multi T", btn:"Ver bula Multi T", url:"bulas/Bula-Multi-T.pdf"} ],
+  "kit-gammon-controle": [
+    {label:"Bula Multi T", btn:"Ver bula Multi T", url:"bulas/Bula-Multi-T.pdf"},
+    {label:"Bula agBest", btn:"Ver bula agBest", url:"bulas/Bula-agBest.pdf"} ]
 };
 const soView = k => /^(ap|dv):/.test(String(k));
 const VIDEO_EMBED = true;   // true na versão APK: o vídeo toca dentro do app
@@ -525,6 +574,7 @@ const I = {
   close:'<path d="M6 6l12 12M18 6L6 18"/>',
   minus:'<path d="M6 12h12"/>',
   plus:'<path d="M12 6v12M6 12h12"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
   share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>',
   ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
@@ -953,6 +1003,8 @@ function vHome(){
     <div class="results" id="res"></div>
   </section>
   <section class="lines">
+    <a class="card line iacard" href="#assistente" style="${(typeof TRAVA!=='undefined'&&TRAVA.ativa&&!iaAPI())?'display:none':''}"><div class="ic">${ic('spark')}</div>
+      <div><h3>Assistente IA</h3><p>Descreva a lavoura e receba a indicação de produtos.</p><span class="count">Demonstração</span></div><div class="go">${ic('chev',2.2)}</div></a>
     <a class="card line" href="#manejo" style="border:1.5px solid var(--limao)"><div class="ic">${ic('sprout')}</div>
       <div><h3>Manejo por cultura</h3><p>Soja e milho: o produto certo em cada estádio da lavoura.</p><span class="count">Novo</span></div><div class="go">${ic('chev',2.2)}</div></a>
     ${lines}
@@ -1064,7 +1116,7 @@ function vProduto(p){
           <button class="btn" data-open="${p.id}">${ic('doc',2)} Abrir folder</button>
         </div>`}
         ${p.compat?`<a class="cpgo" href="#compat-${p.id}">${ic('search',2.2)}<span><b>Tabela de compatibilidade</b><small>Consulte defensivos e produtos para mistura</small></span>${ic('chev',2.2)}</a>`:''}
-        ${(VIEWDOCS[p.id]||[]).map((d,k)=>`<div class="actions one"><button class="btn solid alt" data-open="dv:${p.id}|${k}">${ic('doc',2)} Abrir ${esc(d.label.toLowerCase())}</button></div>`).join('')}
+        ${(VIEWDOCS[p.id]||[]).map((d,k)=>`<div class="actions one"><button class="btn solid alt" data-open="dv:${p.id}|${k}">${ic('doc',2)} ${esc(d.btn||('Abrir '+d.label.toLowerCase()))}</button></div>`).join('')}
         ${APRES[p.id]?`<div class="actions one"><button class="btn solid alt" data-open="ap:${p.id}">${ic('slides',2)} Abrir apresentação</button></div>`:''}
       </div>
       <div class="pimg ${p.wide?'wide':''}"><img src="${p.img}" alt="${esc(p.nomeTxt)}"></div>
@@ -1185,6 +1237,148 @@ function abrir(key){
   const fo=folderOf(key), p=P.find(x=>x.id===fo.id);
   if(!fo.url){ toast(fo.tipo+' ainda não disponível.'); return; }
   abrirPDF(fo.url, fo.tipo+' · '+p.nomeTxt+fo.label.replace(' - ',' '), key);
+}
+
+/* =========================================================
+   ASSISTENTE IA (demonstração) — usa o Claude pelo link do app
+   ========================================================= */
+let IA=null; const IAST={turns:[], ctl:null, busy:false};
+try{ if(window.claude && claude.use) claude.use('sample').then(s=>{ IA=s||null; mostrarIA(); }).catch(()=>{}); }catch(e){}
+let IA_PRONTO=false;
+function iaAPI(){ return typeof TRAVA!=='undefined' && TRAVA.ativa && TRAVA.ia && !!TRAVA.api; }
+function mostrarIA(){ IA_PRONTO=true; if((location.hash||'').slice(1)==='assistente') render(); }
+setTimeout(()=>{ if(!IA_PRONTO){ IA_PRONTO=true; if((location.hash||'').slice(1)==='assistente') render(); } },11000);
+const txt = s => String(s||'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+function baseConhecimento(){
+  const out=[];
+  out.push('# EMPRESA\nAgroceres Binova: empresa do Grupo Agroceres dedicada à nutrição vegetal, biológicos e adjuvantes. Linhas: Biológicos, Nutrição, Adjuvantes.');
+  for(const l of LINHAS){
+    out.push(`\n# LINHA ${l.nome.toUpperCase()}: ${l.desc}`);
+    for(const p of P.filter(x=>x.linha===l.id)){
+      const b=[`\n## ${p.nomeTxt} (id: ${p.id})`, `Categoria: ${txt(p.cat)}`, `Frase: ${txt(p.slogan)}`, `${txt(p.micro.t)}: ${txt(p.micro.d)}`, `Resumo: ${txt(p.resumo)}`];
+      if(p.sobre) b.push('Sobre: '+p.sobre.map(txt).join(' '));
+      if(p.composicao) b.push('Composição: '+p.composicao.map(c=>c.prod+' ['+c.itens.map(i=>i[0]+(i[1]?' '+i[1]:'')).join('; ')+']'+(c.desc?' '+txt(c.desc):'')+(c.vant?' Vantagens: '+c.vant.map(txt).join('; '):'')).join(' | '));
+      if(p.destaques) b.push('Diferenciais: '+p.destaques.map(d=>d.t+': '+txt(d.d)).join(' | '));
+      if(p.modo) b.push('Modo de ação: '+p.modo.map(txt).join(' | '));
+      if(p.modoComparativo) b.push('Modo de ação: sem o produto → '+p.modoComparativo.sem.join(', ')+'; com o produto → '+p.modoComparativo.com.join(', '));
+      if(p.passos) b.push((p.passosTitulo||'Passos')+': '+p.passos.map((s,i)=>(i+1)+') '+s[0]+' — '+txt(s[1])).join(' | '));
+      if(p.alvos) b.push('Alvos: '+p.alvos.map(a=>a.n+(a.c?' ('+a.c+')':'')+(a.cult?' — culturas: '+a.cult:'')+(a.tx?' — '+txt(a.tx):'')).join(' | '));
+      if(p.beneficios) b.push('O que esperar: '+p.beneficios.map(x=>x.t+': '+txt(x.d)).join(' | '));
+      else if(p.esperar) b.push('O que esperar: '+p.esperar.map(txt).join(' | '));
+      if(p.kpis) b.push('Resultados (KPIs): '+p.kpis.map(k=>k.v+(k.u?' '+k.u:'')+' '+k.l).join(' | '));
+      if(p.grafico) b.push(`Resultados ${p.grafico.titulo} ${p.grafico.sub} (${p.grafico.eixo}) por área/UF: `+p.grafico.dados.map(d=>d[0]+' '+d[1]).join(', '));
+      if(p.culturas) b.push(`${p.culturas.titulo} — ${p.culturas.sub}: `+p.culturas.itens.map(x=>x[0]+' '+x[1]+' '+x[2]).join(', ')+`; ${p.culturas.big[0]} ${p.culturas.big[1]}`);
+      if(p.comparativo) b.push(`${p.comparativo.titulo} ${p.comparativo.sub}: `+p.comparativo.dados.map(d=>`${d[0]} testemunha ${d[1]} vs ${p.nomeTxt} ${d[2]}`).join('; ')+'. '+txt(p.comparativo.nota));
+      if(p.galeria) b.push('Culturas: '+p.galeria.map(g=>g.t).join(', '));
+      if(p.sip) b.push('Integra o SIP (Serviço Integrado de Pulverização).');
+      if(p.aviso) b.push('Aviso: '+txt(p.aviso));
+      const mats=['folder']; if(APRES[p.id]) mats.push('apresentação comercial'); (VIEWDOCS[p.id]||[]).forEach(d=>{ if(!/^bula/i.test(d.label)) mats.push(d.label.toLowerCase()); }); if(p.compat) mats.push('tabela de compatibilidade');
+      if(videoList(p).length) mats.push('vídeo'); b.push('Materiais no app: '+mats.join(', '));
+      out.push(b.join('\n'));
+    }
+  }
+  out.push('\n# MANEJO POR CULTURA (posicionamento Agroceres Binova)');
+  for(const [k,c] of Object.entries(MANEJO)){
+    out.push(`\n## ${c.nome}`);
+    c.estagios.forEach((e,i)=>{ const its=c.itens.filter(x=>x.de<=i&&x.ate>=i).map(x=>{const p=P.find(y=>y.id===x.p); return `${p.nomeTxt} (${x.como}; ${x.obj})`;}); out.push(`${e.cod} — ${e.nome}: ${its.length?its.join('; '):'sem aplicação prevista'}`); });
+  }
+  out.push('Em todas as aplicações: '+SEMPRE.map(s=>{const p=P.find(y=>y.id===s.p); return `${p.nomeTxt} (${s.t}: ${s.d})`;}).join('; '));
+  out.push('\n# TABELA DE COMPATIBILIDADE — KIT GAMMON CONTROLE (com defensivos/produtos na mesma calda)\nLegenda: C = compatível; M = moderadamente compatível (usar com cautela); I = incompatível (não misturar). Itens fora da lista: não testado, consultar o técnico.');
+  out.push(COMPAT_KIT.map(r=>`${r[0]} (${r[1]}): ${r[2].toUpperCase()}`).join('\n'));
+  return out.join('\n');
+}
+const IA_REGRAS = () => `Você é o ASSISTENTE DE PORTFÓLIO da Agroceres Binova. Você ajuda VENDEDORES do time comercial a escolher e argumentar os produtos certos para o produtor.
+
+REGRAS (siga todas):
+1. Use SOMENTE as informações da BASE DE CONHECIMENTO abaixo. Não invente produtos, alvos, resultados, registros, preços ou recomendações que não estejam nela. Se algo não constar, diga claramente "isso não consta nos materiais do app" e oriente consultar o time técnico Agroceres Binova.
+2. Recomende apenas produtos Agroceres Binova que estão na base. Não recomende nem critique produtos de concorrentes.
+3. NUNCA informe doses, volumes de calda ou intervalos: a base não traz doses. Diga "dose conforme bula/recomendação técnica".
+4. Para mistura com o Kit Gammon Controle, use a tabela de compatibilidade da base (diga o resultado exato). Para os demais produtos não há tabela: oriente teste de calda/consulta ao técnico.
+5. Formato da resposta (português do Brasil, direto, no máximo ~180 palavras, salvo se pedirem mais):
+   - Comece com **Indicação:** e os produtos (1 a 3), escrevendo o nome EXATO como na base (ex.: agTecmmon, Kit Gammon Controle).
+   - Para cada produto, em tópicos curtos: por que (alvo/benefício), quando (estádio, se houver no manejo) e um argumento de venda (resultado da base, se houver).
+   - Se fizer sentido, sugira o adjuvante adequado e qual material do app mostrar ao produtor (folder, apresentação, caderno de resultados, vídeo).
+   - Termine SEMPRE com a linha: "_Apoio comercial — confirme com o agrônomo responsável e siga a bula._"
+6. Se faltar informação essencial (cultura, fase ou problema), faça UMA pergunta curta antes de recomendar.
+7. Se a pergunta não for sobre o portfólio, o manejo ou a venda dos produtos, diga educadamente que só pode ajudar com o portfólio Agroceres Binova.
+8. Use **negrito** só nos nomes dos produtos e títulos curtos; use "- " para tópicos. Não use tabelas nem títulos com #.
+
+BASE DE CONHECIMENTO:
+${baseConhecimento()}`;
+const IA_SUG = ["Produtor de soja com mancha-alvo e antracnose, já usa fungicida químico. O que encaixo?","Milho com cigarrinha e lagarta-do-cartucho no início do ciclo. O que posso oferecer?","Área de soja com nematoide e baixa produtividade no histórico. Qual a solução?","Posso misturar o Kit Gammon Controle com Glifosato e Mancozebe?","Cana com seca forte, canavial demorando a rebrotar. Tem produto?"];
+function iaFmt(s){
+  let h=esc(s);
+  h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s.,)]|$)/gm,'$1<i>$2</i>');
+  h=h.split('\n').map(l=>/^\s*[-•]\s+/.test(l)?'<li>'+l.replace(/^\s*[-•]\s+/,'')+'</li>':(l.trim()?'<p>'+l+'</p>':'')).join('');
+  h=h.replace(/(<li>.*?<\/li>)+/g,m=>'<ul>'+m+'</ul>');
+  const nomes=[...P].sort((a,b)=>b.nomeTxt.length-a.nomeTxt.length);
+  for(const p of nomes){ const re=new RegExp('(?<![\\w#/"-])('+p.nomeTxt.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w"-])','g'); h=h.replace(re,`<a class="ialink" href="#${p.id}">$1</a>`); }
+  h=h.replace(/(<a [^>]*>)(<a [^>]*>)(.*?)<\/a><\/a>/g,'$1$3</a>');
+  return h;
+}
+function vIA(){
+  const topo=`<section class="lhead fade"><div class="kick">${iaAPI()?'Beta':'Demonstração'}</div><h1>Assistente IA</h1>
+    <p>Descreva a situação do produtor e receba a indicação de produtos Agroceres Binova, com base em tudo o que está no app.</p></section>`;
+  if(!IA && !iaAPI()) return topo + (IA_PRONTO
+    ? `<div class="card iaoff">${ic('spark',1.6)}<b>Assistente indisponível neste acesso</b><span>Nesta versão de demonstração, a IA só funciona na conta do Claude de quem administra o app. O restante do portfólio (produtos, manejo, compatibilidade e materiais) funciona normalmente.<br><br>Na versão final do aplicativo, a IA funcionará para todo o time, sem precisar de conta no Claude.</span></div>`
+    : `<div class="card iaoff"><span class="iadots"><i></i><i></i><i></i></span><b>Conectando ao assistente…</b><span>Isso leva alguns segundos.</span></div>`) + foot();
+  return topo + `
+    <div class="iabox">
+      <div class="iawarn">${ic('alert',1.8)}<span>Apoio comercial. A IA usa apenas os materiais do app e não informa doses. Confirme sempre com o agrônomo e a bula.</span></div>
+      <div class="iachat" id="iachat"></div>
+      <div class="iasug" id="iasug">${IA_SUG.map(q=>`<button>${esc(q)}</button>`).join('')}</div>
+      <form class="iaform" id="iaform"><textarea id="iaq" rows="2" placeholder="Ex.: soja em R1 com mancha-alvo, o que indicar?"></textarea>
+        <button class="btn solid" id="iasend" type="submit" aria-label="Enviar">${ic('chev',2.4)}</button></form>
+      <div class="iabar"><button class="iastop" id="iastop" style="display:none">■ Parar</button><button class="ianew" id="ianew">Nova conversa</button></div>
+    </div>${foot()}`;
+}
+function iaRender(){
+  const c=document.getElementById('iachat'); if(!c) return;
+  c.innerHTML=IAST.turns.map(t=>t.role==='user'?`<div class="iam u">${esc(t.content)}</div>`:`<div class="iam a">${t.pending?'<span class="iadots"><i></i><i></i><i></i></span> Analisando o portfólio…'+(iaAPI()?' (até 30 s)':''):iaFmt(t.content)}</div>`).join('') || `<div class="iaempty">${ic('sprout',1.5)}<b>Como posso ajudar na venda?</b><span>Toque numa sugestão ou escreva a situação da lavoura: cultura, fase, problema e o que o produtor já usa.</span></div>`;
+  document.getElementById('iasug').style.display=IAST.turns.length?'none':'';
+  c.scrollTop=c.scrollHeight; const last=c.lastElementChild; if(last && IAST.turns.length) last.scrollIntoView({block:'nearest'});
+}
+async function iaEnviar(q){
+  q=String(q||'').trim(); if(!q||IAST.busy) return;
+  if(!IA && !iaAPI()){ toast('Assistente indisponível neste acesso.'); return; }
+  IAST.busy=true; const hist=IAST.turns.filter(t=>!t.pending&&!t.err).slice(-8).map(t=>({role:t.role,content:t.content}));
+  IAST.turns.push({role:'user',content:q}); const ans={role:'assistant',content:'',pending:true}; IAST.turns.push(ans); iaRender();
+  const ctl=new AbortController(); IAST.ctl=ctl; document.getElementById('iastop').style.display='';
+  const input=[{role:'user',content:IA_REGRAS()},{role:'assistant',content:'Entendido. Vou responder só com base nos materiais do app, sem doses, no formato pedido.'},...hist,{role:'user',content:q}];
+  if(iaAPI()){
+    const se=LS.get('agb_sessao');
+    try{
+      if(!se||!se.h) throw {code:'sessao'};
+      const t=setTimeout(()=>ctl.abort(),90000);
+      const r=await fetch(TRAVA.api,{method:'POST', body:JSON.stringify({h:se.h, q, hist, sys:IA_REGRAS(), v:TRAVA.versao}), signal:ctl.signal, redirect:'follow'}).then(x=>x.json()).finally(()=>clearTimeout(t));
+      ans.pending=false;
+      if(r&&r.ok){ ans.content=r.texto; } else { ans.err=true; ans.content='_'+((r&&r.msg)||'Não foi possível responder agora. Tente novamente.')+'_'; }
+    }catch(e){
+      ans.pending=false; ans.err=true;
+      ans.content='_'+(e&&e.name==='AbortError'?'Resposta interrompida ou demorou demais. Tente novamente.':(e&&e.code==='sessao'?'Entre novamente com seu CPF para usar o assistente.':'Sem conexão com a internet. O assistente precisa de internet para responder.'))+'_';
+    }
+    IAST.busy=false; IAST.ctl=null; const st0=document.getElementById('iastop'); if(st0) st0.style.display='none'; iaRender(); return;
+  }
+  try{
+    const r=await IA(input,{cache:false, signal:ctl.signal, modelTier:'default', onText:({text})=>{ ans.pending=false; ans.content=text; iaRender(); }});
+    ans.pending=false; ans.content=r.text; if(r.truncated) ans.content+='\n\n_(resposta cortada — peça para resumir)_';
+  }catch(e){
+    ans.pending=false; ans.err=true;
+    const m={not_granted:'O uso do Claude neste app não foi permitido. Recarregue a página e, na primeira pergunta, clique em Permitir. Se for conta de empresa, o administrador pode ter bloqueado.',rate_limited:'Limite de uso da sua conta do Claude atingido ou muitas perguntas seguidas. Aguarde um pouco e tente de novo.',session_expired:'Sua sessão expirou. Entre novamente no claude.ai e recarregue a página.',cancelled:'Resposta interrompida.',refused:'Não consegui responder essa pergunta. Tente reformular.',sampling_disabled:'O Claude não está liberado para esta conta ou organização neste app.',capability_disabled:'Neste acesso o assistente não pode ser usado. Abra o link direto no claude.ai, logado.',not_declared:'Assistente desativado nesta versão.'};
+    const cod=(e&&e.code)||'erro';
+    ans.content=(e&&e.text?e.text+'\n\n':'')+'_'+(m[cod]||'Não foi possível responder agora. Tente novamente.')+' (código: '+cod+')_';
+  }
+  IAST.busy=false; IAST.ctl=null; const st=document.getElementById('iastop'); if(st) st.style.display='none'; iaRender();
+}
+function bindIA(){
+  const f=document.getElementById('iaform'); if(!f) return;
+  const q=document.getElementById('iaq');
+  f.addEventListener('submit',e=>{ e.preventDefault(); const v=q.value; q.value=''; iaEnviar(v); });
+  q.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); f.requestSubmit(); } });
+  document.getElementById('iasug').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>iaEnviar(b.textContent)));
+  document.getElementById('iastop').addEventListener('click',()=>IAST.ctl&&IAST.ctl.abort());
+  document.getElementById('ianew').addEventListener('click',()=>{ if(IAST.ctl) IAST.ctl.abort(); IAST.turns=[]; iaRender(); });
+  iaRender();
 }
 
 /* ---------- Tabela de compatibilidade ---------- */
@@ -1327,7 +1521,7 @@ const MANEJO = {
       {cod:"R5–R6", nome:"Enchimento de grãos"}
     ],
     itens:[
-      {p:"agkill", de:0, ate:0, como:"Adjuvante na calda de dessecação", obj:"Qualidade de calda e eficiência dos herbicidas"},
+      {p:"agsky", de:0, ate:0, como:"Adjuvante na calda de dessecação", obj:"Absorção, cobertura e eficiência dos herbicidas"},
       {p:"kit-gammon-controle", de:1, ate:1, como:"Tratamento de sementes / sulco", obj:"Doenças de solo e nematoides"},
       {p:"agvital", de:1, ate:1, como:"Tratamento de sementes / sulco", obj:"Vigor, enraizamento e suporte à nodulação"},
       {p:"kit-gammon-up", de:1, ate:1, como:"Tratamento de sementes / sulco", obj:"Fertilidade do solo: fósforo, enraizamento e vigor", validar:true},
@@ -1356,7 +1550,7 @@ const MANEJO = {
       {cod:"R2–R5", nome:"Enchimento de grãos"}
     ],
     itens:[
-      {p:"agkill", de:0, ate:0, como:"Adjuvante na calda de dessecação", obj:"Qualidade de calda e eficiência dos herbicidas"},
+      {p:"agsky", de:0, ate:0, como:"Adjuvante na calda de dessecação", obj:"Absorção, cobertura e eficiência dos herbicidas"},
       {p:"kit-gammon-controle", de:1, ate:1, como:"Tratamento de sementes / sulco", obj:"Doenças de solo e nematoides", validar:true},
       {p:"agvital", de:1, ate:1, como:"Tratamento de sementes / sulco", obj:"Vigor, arranque e enraizamento", validar:true},
       {p:"kit-gammon-up", de:1, ate:1, como:"Tratamento de sementes / sulco", obj:"Fertilidade do solo: fósforo, enraizamento e vigor", validar:true},
@@ -1547,6 +1741,7 @@ function render(){
   if(h==='inicio'){ html=vHome(); }
   else if(h==='binova'){ html=vBinova(); crumb='Sobre a Agroceres Binova'; }
   else if(h==='manejo'){ html=vManejoHome(); crumb='Manejo'; }
+  else if(h==='assistente'){ html=vIA(); crumb='Assistente IA'; tab='inicio'; }
   else if(h.startsWith('manejo-') && MANEJO[h.slice(7)]){ html=vManejo(h.slice(7)); crumb='Manejo · '+MANEJO[h.slice(7)].nome; tab='manejo'; }
   else if(l){ html=vLinha(l); crumb=l.nome; }
   else if(h.startsWith('compat-') && P.find(x=>x.id===h.slice(7) && x.compat)){ const cp=P.find(x=>x.id===h.slice(7)); html=vCompat(cp); crumb='Compatibilidade'; tab=cp.linha; }
@@ -1555,7 +1750,7 @@ function render(){
   app.innerHTML=html; $('#crumb').textContent=crumb;
   $('#back').classList.toggle('on', h!=='inicio');
   $('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" class="${t[0]===tab?'on':''}">${ic(t[2],1.8)}${t[1]}</a>`).join('');
-  bindSearch(); bindCompat(); window.scrollTo(0,0);
+  bindSearch(); bindCompat(); bindIA(); window.scrollTo(0,0);
   if(hist[hist.length-1]!==h) hist.push(h);
 }
 $('#back').addEventListener('click',()=>{
@@ -1568,6 +1763,7 @@ $('#back').addEventListener('click',()=>{
    ========================================================= */
 const TRAVA = {
   ativa: true,                   // trava ligada na versão APK
+  ia: true,                      // assistente IA via planilha (Claude API)
   api: "https://script.google.com/macros/s/AKfycbxvOkuCIUgYx9_Xu4UG9zJpcXDOX1dNzsFSul3yS8o5GM3KhO8eCWMJhTtAA2ryIZD-/exec", // URL do App da Web do Google Apps Script (termina em /exec)
   chave: "AGB-PORTFOLIO-2026",   // igual à SALT do script da planilha
   diasOffline: 7,                // dias que o app funciona sem internet após validar
