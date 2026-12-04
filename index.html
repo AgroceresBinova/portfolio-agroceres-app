@@ -1290,15 +1290,15 @@ function baseConhecimento(){
 const IA_REGRAS = () => `Você é o ASSISTENTE DE PORTFÓLIO da Agroceres Binova. Você ajuda VENDEDORES do time comercial a escolher e argumentar os produtos certos para o produtor.
 
 REGRAS (siga todas):
-1. Use SOMENTE as informações da BASE DE CONHECIMENTO abaixo. Não invente produtos, alvos, resultados, registros, preços ou recomendações que não estejam nela. Se algo não constar, diga claramente "isso não consta nos materiais do app" e oriente consultar o time técnico Agroceres Binova.
+1. Use SOMENTE as informações da BASE DE CONHECIMENTO abaixo. Não invente produtos, alvos, resultados, registros, preços ou recomendações que não estejam nela. Se algo não constar, diga claramente "isso não consta nos materiais do app" e oriente consultar o time de Serviços Técnicos da Agroceres Binova.
 2. Recomende apenas produtos Agroceres Binova que estão na base. Não recomende nem critique produtos de concorrentes.
-3. NUNCA informe doses, volumes de calda ou intervalos: a base não traz doses. Diga "dose conforme bula/recomendação técnica".
-4. Para mistura com o Kit Gammon Controle, use a tabela de compatibilidade da base (diga o resultado exato). Para os demais produtos não há tabela: oriente teste de calda/consulta ao técnico.
+3. NUNCA informe doses, volumes de calda ou intervalos: a base não traz doses. Diga "dose conforme recomendação do time de Serviços Técnicos". Nunca mencione a bula nem mande seguir a bula.
+4. Para mistura com o Kit Gammon Controle, use a tabela de compatibilidade da base (diga o resultado exato). Para os demais produtos não há tabela: oriente teste de calda e consulta ao time de Serviços Técnicos.
 5. Formato da resposta (português do Brasil, direto, no máximo ~180 palavras, salvo se pedirem mais):
    - Comece com **Indicação:** e os produtos (1 a 3), escrevendo o nome EXATO como na base (ex.: agTecmmon, Kit Gammon Controle).
    - Para cada produto, em tópicos curtos: por que (alvo/benefício), quando (estádio, se houver no manejo) e um argumento de venda (resultado da base, se houver).
    - Se fizer sentido, sugira o adjuvante adequado e qual material do app mostrar ao produtor (folder, apresentação, caderno de resultados, vídeo).
-   - Termine SEMPRE com a linha: "_Apoio comercial — confirme com o agrônomo responsável e siga a bula._"
+   - Termine SEMPRE com a linha: "_Apoio comercial — confirme com o time de Serviços Técnicos da Agroceres Binova._"
 6. Se faltar informação essencial (cultura, fase ou problema), faça UMA pergunta curta antes de recomendar.
 7. Se a pergunta não for sobre o portfólio, o manejo ou a venda dos produtos, diga educadamente que só pode ajudar com o portfólio Agroceres Binova.
 8. Use **negrito** só nos nomes dos produtos e títulos curtos; use "- " para tópicos. Não use tabelas nem títulos com #.
@@ -1306,6 +1306,23 @@ REGRAS (siga todas):
 BASE DE CONHECIMENTO:
 ${baseConhecimento()}`;
 const IA_SUG = ["Produtor de soja com mancha-alvo e antracnose, já usa fungicida químico. O que encaixo?","Milho com cigarrinha e lagarta-do-cartucho no início do ciclo. O que posso oferecer?","Área de soja com nematoide e baixa produtividade no histórico. Qual a solução?","Posso misturar o Kit Gammon Controle com Glifosato e Mancozebe?","Cana com seca forte, canavial demorando a rebrotar. Tem produto?"];
+function iaSemBula(t) {
+  const fim = '_Apoio comercial — confirme com o time de Serviços Técnicos da Agroceres Binova._';
+  t = String(t || '')
+    .split('\n').filter(function (l) { return !/apoio comercial/i.test(l) && !/^\W*(siga|consulte|leia|confira) a bula\W*$/i.test(l.trim()); }).join('\n')
+    .replace(/bula\s*\/\s*recomendação técnica/gi, 'recomendação do time de Serviços Técnicos')
+    .replace(/(conforme|segundo|de acordo com)( a)? bula/gi, '$1 recomendação do time de Serviços Técnicos')
+    .split('\n').map(function (l) {
+      if (!/bula/i.test(l)) return l;
+      // remove qualquer frase que ainda cite bula
+      const pre = (l.match(/^\s*[-•]\s+/) || [''])[0];
+      const resto = l.slice(pre.length).split(/(?<=[.!?;])\s+/).filter(function (f) { return !/bula/i.test(f); }).join(' ').trim();
+      return resto ? pre + resto : null;
+    }).filter(function (l) { return l !== null; }).join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return t ? t + '\n\n' + fim : t;
+}
 function iaFmt(s){
   let h=esc(s);
   h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s.,)]|$)/gm,'$1<i>$2</i>');
@@ -1324,7 +1341,7 @@ function vIA(){
     : `<div class="card iaoff"><span class="iadots"><i></i><i></i><i></i></span><b>Conectando ao assistente…</b><span>Isso leva alguns segundos.</span></div>`) + foot();
   return topo + `
     <div class="iabox">
-      <div class="iawarn">${ic('alert',1.8)}<span>Apoio comercial. A IA usa apenas os materiais do app e não informa doses. Confirme sempre com o agrônomo e a bula.</span></div>
+      <div class="iawarn">${ic('alert',1.8)}<span>Apoio comercial. A IA usa apenas os materiais do app e não informa doses. Confirme sempre com o time de Serviços Técnicos.</span></div>
       <div class="iachat" id="iachat"></div>
       <div class="iasug" id="iasug">${IA_SUG.map(q=>`<button>${esc(q)}</button>`).join('')}</div>
       <form class="iaform" id="iaform"><textarea id="iaq" rows="2" placeholder="Ex.: soja em R1 com mancha-alvo, o que indicar?"></textarea>
@@ -1350,18 +1367,18 @@ async function iaEnviar(q){
     try{
       if(!se||!se.h) throw {code:'sessao'};
       const t=setTimeout(()=>ctl.abort(),90000);
-      const r=await fetch(TRAVA.api,{method:'POST', body:JSON.stringify({h:se.h, q, hist, sys:IA_REGRAS(), v:TRAVA.versao}), signal:ctl.signal, redirect:'follow'}).then(x=>x.json()).finally(()=>clearTimeout(t));
+      const r=await fetch(TRAVA.api,{method:'POST', body:JSON.stringify({h:se.h, q, hist, sys:IA_REGRAS(), v:TRAVA.versao}), signal:ctl.signal, redirect:'follow'}).then(async x=>{ const tx=await x.text(); try{ return JSON.parse(tx); }catch(_){ throw {code:'resp', st:x.status, tx:tx.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}; } }).finally(()=>clearTimeout(t));
       ans.pending=false;
-      if(r&&r.ok){ ans.content=r.texto; } else { ans.err=true; ans.content='_'+((r&&r.msg)||'Não foi possível responder agora. Tente novamente.')+'_'; }
+      if(r&&r.ok){ ans.content=iaSemBula(r.texto); } else { ans.err=true; ans.content='_'+((r&&r.msg)||'Não foi possível responder agora. Tente novamente.')+'_'; }
     }catch(e){
       ans.pending=false; ans.err=true;
-      ans.content='_'+(e&&e.name==='AbortError'?'Resposta interrompida ou demorou demais. Tente novamente.':(e&&e.code==='sessao'?'Entre novamente com seu CPF para usar o assistente.':'Sem conexão com a internet. O assistente precisa de internet para responder.'))+'_';
+      ans.content='_'+(e&&e.name==='AbortError'?'Resposta interrompida ou demorou demais. Tente novamente.':(e&&e.code==='sessao'?'Entre novamente com seu CPF para usar o assistente.':(e&&e.code==='resp'?('A planilha respondeu algo inesperado (HTTP '+e.st+'). Avise o Marketing. Detalhe: '+e.tx):('Não consegui falar com o servidor ('+((e&&e.message)||e)+'). Verifique a internet e tente de novo.'))))+'_';
     }
     IAST.busy=false; IAST.ctl=null; const st0=document.getElementById('iastop'); if(st0) st0.style.display='none'; iaRender(); return;
   }
   try{
-    const r=await IA(input,{cache:false, signal:ctl.signal, modelTier:'default', onText:({text})=>{ ans.pending=false; ans.content=text; iaRender(); }});
-    ans.pending=false; ans.content=r.text; if(r.truncated) ans.content+='\n\n_(resposta cortada — peça para resumir)_';
+    const r=await IA(input,{cache:false, signal:ctl.signal, modelTier:'default', onText:({text})=>{ ans.pending=false; ans.content=text.split('\n').filter(l=>!/bula|apoio comercial/i.test(l)).join('\n'); iaRender(); }});
+    ans.pending=false; ans.content=iaSemBula(r.text); if(r.truncated) ans.content+='\n\n_(resposta cortada — peça para resumir)_';
   }catch(e){
     ans.pending=false; ans.err=true;
     const m={not_granted:'O uso do Claude neste app não foi permitido. Recarregue a página e, na primeira pergunta, clique em Permitir. Se for conta de empresa, o administrador pode ter bloqueado.',rate_limited:'Limite de uso da sua conta do Claude atingido ou muitas perguntas seguidas. Aguarde um pouco e tente de novo.',session_expired:'Sua sessão expirou. Entre novamente no claude.ai e recarregue a página.',cancelled:'Resposta interrompida.',refused:'Não consegui responder essa pergunta. Tente reformular.',sampling_disabled:'O Claude não está liberado para esta conta ou organização neste app.',capability_disabled:'Neste acesso o assistente não pode ser usado. Abra o link direto no claude.ai, logado.',not_declared:'Assistente desativado nesta versão.'};
