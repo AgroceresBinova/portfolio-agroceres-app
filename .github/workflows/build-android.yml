@@ -77,8 +77,8 @@ jobs:
 
       - name: Atualizar versão do aplicativo
         run: |
-          sed -i "s/versionCode [0-9]*/versionCode 2/" android/app/build.gradle
-          sed -i "s/versionName .*/versionName '1.0.1'/" android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode 3/" android/app/build.gradle
+          sed -i "s/versionName .*/versionName '1.0.2'/" android/app/build.gradle
           grep -nE 'versionCode|versionName' android/app/build.gradle
 
       - name: Gerar ícone e splash
@@ -119,5 +119,5 @@ jobs:
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-agroceres-binova-apk-v5
+          name: portfolio-agroceres-binova-apk-v7
           path: android/app/build/outputs/apk/debug/app-debug.apk
