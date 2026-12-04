@@ -1,4 +1,4 @@
-const CACHE_NAME = "portfolio-agroceres-v5";
+const CACHE_NAME = "portfolio-agroceres-v6";
 
 const FILES_TO_CACHE = [
   "./",
