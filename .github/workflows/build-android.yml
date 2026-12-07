@@ -119,5 +119,5 @@ jobs:
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-agroceres-binova-apk-v7
+          name: portfolio-agroceres-binova-apk-v8
           path: android/app/build/outputs/apk/debug/app-debug.apk
