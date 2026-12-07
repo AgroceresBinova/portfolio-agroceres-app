@@ -75,6 +75,15 @@ jobs:
       - name: Criar Android
         run: npx cap add android
 
+        - name: Verificar configuração de rede
+          run: |
+            echo "=== Permissão de Internet ==="
+            grep -n "android.permission.INTERNET" android/app/src/main/AndroidManifest.xml || true
+            echo "=== Configuração de tráfego ==="
+            grep -n "usesCleartextTraffic" android/app/src/main/AndroidManifest.xml || true
+            echo "=== Arquivos de segurança de rede ==="
+            find android -name "*network_security_config*"
+            
       - name: Atualizar versão do aplicativo
         run: |
           sed -i "s/versionCode [0-9]*/versionCode 4/" android/app/build.gradle
