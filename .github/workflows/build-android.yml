@@ -77,8 +77,8 @@ jobs:
 
       - name: Atualizar versão do aplicativo
         run: |
-          sed -i "s/versionCode [0-9]*/versionCode 3/" android/app/build.gradle
-          sed -i "s/versionName .*/versionName '1.0.2'/" android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode 4/" android/app/build.gradle
+          sed -i "s/versionName .*/versionName '1.0.3'/" android/app/build.gradle
           grep -nE 'versionCode|versionName' android/app/build.gradle
 
       - name: Gerar ícone e splash
