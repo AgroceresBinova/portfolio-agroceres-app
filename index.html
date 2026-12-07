@@ -281,6 +281,10 @@ em,i{font-style:italic}
 .mi2 img{width:46px;height:46px;object-fit:contain;flex:none}
 .mt{font-size:16px;font-weight:800;color:#111}
 .mo{font-size:13px;line-height:1.3;margin-top:1px}
+.mdif{list-style:none;margin:7px 0 0;padding:7px 0 0;border-top:1px dashed var(--linha);display:grid;gap:4px}
+.mdif li{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.3;color:var(--texto)}
+.mdif li svg{width:15px;height:15px;flex:none;stroke:var(--limao);margin-top:1px}
+.mdif .mdk{font-size:10.5px;font-weight:800;color:var(--verde);text-transform:uppercase;letter-spacing:.04em}
 .mc{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--verde);margin-top:4px;text-transform:uppercase;letter-spacing:.02em}
 .mc svg{width:13px;height:13px;flex:none}
 .mcont{font-size:12.5px;color:var(--cinza);margin-top:8px}
@@ -291,8 +295,9 @@ em,i{font-style:italic}
 .sem img{width:52px;height:60px;object-fit:contain;flex:none}
 .sem b{display:block;font-size:17px;color:#111;font-weight:800}
 .sem > div > span{font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
-.nav .in{grid-template-columns:repeat(6,1fr) !important}
-.nav a{font-size:9.5px;letter-spacing:0}
+.nav .in{grid-template-columns:repeat(6,minmax(0,1fr)) !important}
+.nav a{font-size:clamp(8px,2.3vw,10px);letter-spacing:-.01em;min-width:0;text-align:center;line-height:1.15;justify-content:flex-start;padding-left:0;padding-right:0}
+.nav a span{display:block;width:100%;text-align:center;white-space:nowrap}
 
 /* Trava por CPF */
 #gate{position:fixed;inset:0;z-index:100;background:#fff;display:none;align-items:center;justify-content:center;padding:24px;overflow:auto}
@@ -582,6 +587,7 @@ const I = {
   alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
   bug:'<ellipse cx="12" cy="13" rx="4.5" ry="6"/><path d="M12 7V4M9 4.5l1.5 2.5M15 4.5L13.5 7M7.5 11H4M7.5 15H4.5M16.5 11H20M16.5 15h3M12 9v10"/>',
   soy:'<path d="M7 20c-2-3-1-7 2-10s7-5 10-4c1 3-1 7-4 10s-6 6-8 4z"/><circle cx="10" cy="15" r="1.4"/><circle cx="13" cy="12" r="1.4"/><circle cx="16" cy="9" r="1.4"/>',
+  cane:'<rect x="8.6" y="16.6" width="2.8" height="5.4" rx="1.2"/><rect x="8.6" y="11.2" width="2.8" height="5.4" rx="1.2"/><rect x="13.6" y="17.2" width="2.8" height="4.8" rx="1.2"/><rect x="13.6" y="12.4" width="2.8" height="4.8" rx="1.2"/><rect x="13.6" y="7.6" width="2.8" height="4.8" rx="1.2"/><path d="M10 11.2C8.6 8.4 5.8 7 2.6 7.6c2.7.3 5.2 1.6 7.4 3.6z"/><path d="M10 11.2c.4-3 2-5.1 4.4-6.1-1.8 1.6-3.3 3.6-4.4 6.1z"/><path d="M15 7.6c1.2-2.9 4-4.5 7.2-4.2-2.6.7-5 2.2-7.2 4.2z"/><path d="M15 7.6c-.9-2.3-.6-4.4.7-6.2-.1 2.1-.3 4.2-.7 6.2z"/>',
   corn:'<path d="M12 21c-3-2-4-6-4-10s2-8 4-8 4 4 4 8-1 8-4 10z"/><path d="M10 7h4M9.5 10.5h5M9.5 14h5"/><path d="M12 21c-2-3-6-4-7-9M12 21c2-3 6-4 7-9"/>',
   bean:'<path d="M9 4c-3 0-5 2.5-5 5.5S6.5 14 9 14s3 2 3 4.5S14 22 16 21c3-1 4-4 4-7.5S18 4 12 4z"/>',
   cotton:'<path d="M12 6a3 3 0 0 1 5.5 1.6A3 3 0 0 1 19 13a3 3 0 0 1-4 3 3 3 0 0 1-6 0 3 3 0 0 1-4-3 3 3 0 0 1 1.5-5.4A3 3 0 0 1 12 6z"/><path d="M12 19v3"/>',
@@ -1004,9 +1010,9 @@ function vHome(){
   </section>
   <section class="lines">
     <a class="card line iacard" href="#assistente" style="${(typeof TRAVA!=='undefined'&&TRAVA.ativa&&!iaAPI())?'display:none':''}"><div class="ic">${ic('spark')}</div>
-      <div><h3>Assistente IA</h3><p>Descreva a lavoura e receba a indicação de produtos.</p><span class="count">Demonstração</span></div><div class="go">${ic('chev',2.2)}</div></a>
+      <div><h3>Assistente IA</h3><p>Descreva a lavoura e receba a indicação de produtos.</p></div><div class="go">${ic('chev',2.2)}</div></a>
     <a class="card line" href="#manejo" style="border:1.5px solid var(--limao)"><div class="ic">${ic('sprout')}</div>
-      <div><h3>Manejo por cultura</h3><p>Soja e milho: o produto certo em cada estádio da lavoura.</p><span class="count">Novo</span></div><div class="go">${ic('chev',2.2)}</div></a>
+      <div><h3>Manejo por cultura</h3><p>Soja, milho e cana: o produto certo em cada estádio da lavoura.</p><span class="count">Novo</span></div><div class="go">${ic('chev',2.2)}</div></a>
     ${lines}
     <a class="card line binova" href="#binova"><div class="ic">${ic('building')}</div>
       <div><h3>Sobre a Agroceres Binova</h3><p>Quem somos, história e Grupo Agroceres.</p></div><div class="go">${ic('chev',2.2)}</div></a>
@@ -1522,6 +1528,25 @@ document.addEventListener('click',e=>{
    MANEJO POR CULTURA
    validar:true = posicionamento proposto, ainda não confirmado pelo time técnico
    ========================================================= */
+/* Diferenciais mostrados no detalhe do manejo (Etapa por etapa), na 1ª vez que o produto aparece */
+const DIFERENCIAIS = {   // texto do folder Conecta em Campo: [chamada, [itens]]
+  "arqplant": ["Estruturador fisiológico · Arquitetura inteligente!", ["Maior engalhamento", "Maior tolerância ao estresse abiótico", "Maior arquitetura de planta"]],
+  "kit-gammon-controle": ["Controle de doenças e nematoides", ["Composto por 7 espécies de diferentes microrganismos", "Sinergia: microrganismos trabalhando juntos para maior controle de doenças e nematoides", "Amplificação: consistência de resultados e maior segurança de manejo"]],
+  "agenergia": ["Aminoácidos de efeito imediato · Resposta rápida ao estresse", ["Protege e recupera dos desafios climáticos", "Reduz a fitotoxidez de defensivos químicos", "Potencializa o metabolismo fotossintético"]],
+  "agplus": ["Fisiológico enriquecido com nutrientes · Maior desenvolvimento e eficiência reprodutiva", ["Maior estímulo ao desenvolvimento das inflorescências", "Maior pegamento e desenvolvimento das vagens", "Redução do abortamento pelo estresse térmico"]],
+  "agvital": ["Fisiológico · Vigor que impulsiona o desenvolvimento", ["Maior desenvolvimento inicial", "Maior tolerância a estresses", "Melhora a fixação biológica de nitrogênio"]],
+  "agbti": ["Bioinseticida para lagartas · Você no controle da lagarta!", ["Eficiência no controle do complexo de lagartas", "Formulação líquida com protetor UV", "Alta aderência e fixação nas folhas"]],
+  "agnexmmon-pro": ["Bioinseticida líquido · Menos aplicação, mais controle!", ["Maior capacidade de fixação no inseto", "Formulação líquida de alta praticidade", "Estabilidade e persistência em campo"]],
+  "agtecmmon": ["Biofungicida líquido · Alta proteção contra doenças foliares", ["Eficiência no controle de doenças foliares", "Formulação líquida dispensando pré-misturas", "Amplo período de proteção"]],
+  "agultrabio": ["Adjuvante de precisão · Direto no alvo, direto no resultado!", ["Redução da deriva e maior precisão sobre o alvo", "Total compatibilidade com produtos biológicos", "Compatibilidade com aplicações em ultra baixa vazão"]],
+  "kit-gammon-up": ["Otimizador biológico de solo · Ative o potencial máximo do solo!", ["Composto por 6 microrganismos e 11 cepas diferentes (Full-P + Multi T)", "Maior eficiência da adubação fosfatada", "Mais enraizamento, vigor e sanidade"]],
+  "agfiller-direct": ["Complexo de nutrientes enriquecido com aditivos · Maior sanidade e desenvolvimento", ["Sustenta o enchimento de grãos nas fases finais", "Alta solubilidade e compatibilidade de mistura", "Mais produtividade e qualidade"]],
+  "agsky": ["Adjuvante de alta performance · Maior eficiência na aplicação", ["Maior absorção e penetração no baixeiro", "Redução de perdas por espuma e deriva", "Cobertura mais uniforme das gotas"]],
+  "agpreparo": ["Limpa-tanque e dispersante · Limpeza completa, pulverização sem falhas", ["Elimina e neutraliza resíduos com potencial de fitotoxicidade", "Evita o entupimento de bicos e filtros", "Aumenta a vida útil dos pulverizadores"]],
+  "agplus@cana": ["Fisiológico enriquecido com nutrientes · Maior tolerância a estresses", ["Maior desenvolvimento radicular", "Maior perfilhamento e brotação", "Maior ATR e produtividade"]],
+  "agplay": ["Fisiológico de efeito imediato · Rápida retomada no pós-seca", ["Freia a senescência e reativa o crescimento do canavial", "Maior incremento em TCH: mais colmos e maior peso", "Maior acúmulo de ATR: melhor rendimento industrial"]],
+  "agsolucao-evolution": ["Dispersante · Neutraliza reações, potencializa resultados!", ["Neutralização de interações antagônicas na calda", "Prevenção da formação de resíduos e grumos", "Manutenção da homogeneidade da calda"]]
+};
 const MOSTRAR_VALIDACAO = false;
 const MANEJO = {
   soja:{
@@ -1578,6 +1603,27 @@ const MANEJO = {
       {p:"agfiller-direct", de:6, ate:7, como:"Aplicação foliar", obj:"Enchimento de grãos e peso", validar:true},
       {p:"agenergia", de:2, ate:7, como:"Foliar em momentos de estresse", obj:"Seca, calor, fitotoxicidade e pragas", demanda:true}
     ]
+  },
+  cana:{
+    nome:"Cana-de-açúcar", tab:"Cana", icon:"cane",
+    intro:"Posicionamento dos produtos Agroceres Binova no ciclo da cana (cana-planta e soca), do preparo da área ao grande crescimento.",
+    estagios:[
+      {cod:"Pré-plantio", nome:"Preparo da área"},
+      {cod:"Plantio / Soca", nome:"Sulco e soqueira"},
+      {cod:"0–60 dias", nome:"Brotação"},
+      {cod:"60–120 dias", nome:"Perfilhamento"},
+      {cod:"Início das chuvas", nome:"Retomada pós-seca"},
+      {cod:"Grande crescimento", nome:"Crescimento dos colmos"}
+    ],
+    itens:[
+      {p:"agsky", de:0, ate:0, como:"Adjuvante na calda de herbicidas", obj:"Absorção, cobertura e eficiência dos herbicidas"},
+      {p:"kit-gammon-controle", de:1, ate:1, como:"No sulco de plantio / soqueira", obj:"Doenças de solo e nematoides"},
+      {p:"kit-gammon-up", de:1, ate:1, como:"No sulco de plantio / soqueira", obj:"Fertilidade do solo: fósforo, enraizamento e vigor"},
+      {p:"agnexmmon-pro", de:1, ate:3, como:"Conforme monitoramento", obj:"Bicudo-da-cana", demanda:true, validar:true},
+      {p:"agplus", de:2, ate:3, como:"Aplicação foliar", obj:"Raiz, brotação e perfilhamento", validar:true},
+      {p:"agplay", de:4, ate:4, como:"Aplicação foliar no pós-seca", obj:"Freia a senescência e reativa o crescimento", validar:true},
+      {p:"agenergia", de:2, ate:5, como:"Foliar em momentos de estresse", obj:"Seca, calor e fitotoxicidade de herbicidas", demanda:true}
+    ]
   }
 };
 const SEMPRE = [
@@ -1621,6 +1667,7 @@ function plantSVG(cul, i){
   }
   if(i===1){ // semente tratada no sulco
     s+=`<path d="M38 ${G}Q60 ${G+20} 82 ${G}" fill="#4a3624" opacity=".7"/>`;
+    if(cul==='cana'){ s+=`<rect x="40" y="${G+7}" width="40" height="7" rx="3.5" fill="#b9a25a" stroke="#7d6a2e" stroke-width=".7"/><path d="M53 ${G+7}v7M67 ${G+7}v7" stroke="#7d6a2e" stroke-width="1"/><path d="M45 ${G+14}c-2 4 -6 7 -9 9M60 ${G+14}c0 5 -1 8 -2 11M75 ${G+14}c2 4 5 7 8 9" stroke="#f3ead2" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M53 ${G+7}c0 -5 1 -8 0 -11" stroke="#8fcf6a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`; return s+'</svg>'; }
     if(cul==='soja') s+=`<ellipse cx="60" cy="${G+10}" rx="9" ry="7" fill="#d9c27e" stroke="#7a6a2e" stroke-width=".8"/><ellipse cx="60" cy="${G+10}" rx="9" ry="7" fill="#e0475a" opacity=".35"/><path d="M56 ${G+7}q3 -2 6 0" stroke="#7a5a2a" stroke-width="1.2" fill="none"/>`;
     else s+=`<path d="M53 ${G+3}q7 -4 14 0l-3 15q-4 3 -8 0z" fill="url(#${id}e)" stroke="#a87d1c" stroke-width=".8"/><path d="M53 ${G+3}q7 -4 14 0l-3 15q-4 3 -8 0z" fill="#e0475a" opacity=".3"/>`;
     s+=`<path d="M60 ${G+16}c-1 5 1 9 -1 14M60 ${G+22}l-4 4M60 ${G+25}l4 3" stroke="#f3ead2" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
@@ -1628,6 +1675,33 @@ function plantSVG(cul, i){
     return s+'</svg>';
   }
 
+  if(cul==='cana'){
+    // touceira: nº de colmos, altura, folhas secas no pós-seca
+    const cfg=[null,null,{n:1,H:30},{n:4,H:52},{n:5,H:70,seco:true},{n:6,H:108}][i];
+    s+=`<path d="M60 ${G}c-3 8 -10 14 -18 20M60 ${G}c3 8 10 14 18 20M60 ${G}c-1 9 0 16 1 24M60 ${G+3}c-7 3 -14 4 -20 4M60 ${G+3}c7 3 14 4 20 4" stroke="#e8dcc0" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+    const xs=[[60],[60],[60],[54,60,66,72],[50,57,63,70,76],[46,53,60,67,74,80]][i];
+    xs.forEach((x0,k)=>{
+      const h=cfg.H*(k===Math.floor(xs.length/2)?1:.78+((k*37)%20)/100), lean=(x0-62)*(i>=5?.25:.45), top=G-h;
+      const stalk = i>=5;
+      if(stalk){ // colmo com nós
+        s+=`<path d="M${x0} ${G}L${(x0+lean).toFixed(1)} ${top+18}" stroke="#7a9a3c" stroke-width="4.2" stroke-linecap="round"/>`;
+        for(let q=1;q<6;q++){ const yy=G-(h-18)*q/6, xx=x0+lean*q/6; s+=`<path d="M${(xx-2.4).toFixed(1)} ${yy.toFixed(1)}h4.8" stroke="#c9b25a" stroke-width="1.2"/>`; }
+      } else s+=`<path d="M${x0} ${G}L${(x0+lean*.4).toFixed(1)} ${G-h*.45}" stroke="#5e9a3e" stroke-width="2.6" stroke-linecap="round"/>`;
+      // folhas longas arqueadas a partir do topo
+      const fx=x0+lean*(stalk?1:.4), fy=stalk?top+18:G-h*.45, nf=i===2?3:4;
+      for(let f=0;f<nf;f++){
+        const sd=f%2?1:-1, L=(stalk?30:h*.75)*(f<2?1:.75), ang=(f<2?55:20)*sd;
+        const tx=fx+Math.sin(ang*Math.PI/180)*L, ty=fy-Math.cos(ang*Math.PI/180)*L*.9+(f<2?L*.35:0);
+        const cx=fx+sd*L*.25, cy=fy-L*.85;
+        const dry = cfg.seco && f<2;
+        s+=`<path d="M${fx.toFixed(1)} ${fy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${dry?'#c8b06a':'url(#'+id+'d)'}" stroke-width="${dry?1.8:2.4}" fill="none" stroke-linecap="round"/>`;
+      }
+      if(!stalk) s+=`<path d="M${(x0+lean*.4).toFixed(1)} ${G-h*.45}L${(x0+lean*.55).toFixed(1)} ${top}" stroke="#7cc25a" stroke-width="2" stroke-linecap="round"/>`;
+      else s+=`<path d="M${(x0+lean).toFixed(1)} ${top+18}L${(x0+lean*1.05).toFixed(1)} ${top}" stroke="#7cc25a" stroke-width="2" stroke-linecap="round"/>`;
+    });
+    if(cfg.seco) s+=`<path d="M40 ${G-2}c6 -3 10 -1 14 -4M70 ${G-1}c5 -2 9 0 13 -3" stroke="#c8b06a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    return s+'</svg>';
+  }
   if(cul==='soja'){
     const H=[0,0,34,60,86,102,110,114][i], top=G-H;
     const nodes=[0,0,1,4,6,7,8,8][i], L=[0,0,11,14,16,17,17,16][i];
@@ -1694,7 +1768,7 @@ function plantSVG(cul, i){
 
 function vManejoHome(){
   return `<section class="lhead fade"><div class="kick">Manejo por cultura</div><h1>Posicionamento<br>na lavoura</h1>
-    <p>Onde entra cada produto Agroceres Binova no ciclo da cultura, do pré-plantio ao enchimento de grãos.</p></section>
+    <p>Onde entra cada produto Agroceres Binova no ciclo da cultura, do pré-plantio à fase final.</p></section>
     <section class="lines">${Object.entries(MANEJO).map(([k,c])=>`<a class="card line" href="#manejo-${k}"><div class="ic">${ic(c.icon)}</div>
       <div><h3>${c.nome}</h3><p>${c.estagios.length} etapas · ${new Set(c.itens.map(x=>x.p)).size} produtos posicionados</p></div><div class="go">${ic('chev',2.2)}</div></a>`).join('')}</section>${foot()}`;
 }
@@ -1720,6 +1794,10 @@ function vManejo(key){
   <div class="glegend"><span><i style="background:${LCOR.biologicos}"></i>Biológicos</span><span><i style="background:${LCOR.nutricao}"></i>Nutrição</span><span><i style="background:${LCOR.adjuvantes}"></i>Adjuvantes</span><span><i class="dem"></i>Conforme monitoramento / estresse</span></div>`;
 
   // Linha do tempo detalhada
+  const jaDif=new Set();
+  const difs=id=>{ const d=DIFERENCIAIS[id+'@'+key]||DIFERENCIAIS[id]; if(!d||jaDif.has(id)) return ''; jaDif.add(id);
+    const [cham,itens]=d;
+    return `<ul class="mdif"><li class="mdk">${esc(cham)}</li>${itens.map(d=>`<li>${ic('check',2)}<span>${esc(d)}</span></li>`).join('')}</ul>`; };
   const tl=E.map((e,i)=>{
     const its=c.itens.filter(x=>x.de===i);
     const cont=c.itens.filter(x=>x.de<i && x.ate>=i);
@@ -1730,15 +1808,15 @@ function vManejo(key){
         ${its.map(it=>{const p=prod(it.p); return `<a class="mi2" href="#${p.id}" style="--c:${LCOR[p.linha]}">
             <img src="${p.thumb}" alt="" loading="lazy">
             <div><div class="mt">${p.nome}${vtag(it)}</div><div class="mo">${it.obj}</div>
-            <div class="mc">${ic('drop',2)}${it.como}${it.ate>it.de?` · até ${E[it.ate].cod}`:''}</div></div></a>`;}).join('')}
+            <div class="mc">${ic('drop',2)}${it.como}${it.ate>it.de?` · até ${E[it.ate].cod}`:''}</div>${difs(p.id)}</div></a>`;}).join('')}
         ${cont.length?`<div class="mcont">Segue em uso: ${cont.map(x=>`<a href="#${x.p}">${prod(x.p).nomeTxt}</a>`).join(' · ')}</div>`:''}
         ${!its.length&&!cont.length?`<div class="mcont">Sem aplicação Agroceres Binova prevista nesta etapa.</div>`:''}
       </div></div>`;
   }).join('');
 
-  const sempre=SEMPRE.map(s=>{const p=prod(s.p); return `<a class="card sem" href="#${p.id}"><img src="${p.thumb}" alt="" loading="lazy"><div><div class="caps" style="color:var(--limao);font-size:10.5px">${s.t}</div><b>${p.nome}</b><span>${s.d}</span></div></a>`;}).join('');
+  const sempre=SEMPRE.map(s=>{const p=prod(s.p); return `<a class="card sem" href="#${p.id}"><img src="${p.thumb}" alt="" loading="lazy"><div><div class="caps" style="color:var(--limao);font-size:10.5px">${s.t}</div><b>${p.nome}</b><span>${s.d}</span>${difs(p.id)}</div></a>`;}).join('');
 
-  const tabs=Object.entries(MANEJO).map(([k,x])=>`<a href="#manejo-${k}" class="${k===key?'on':''}">${ic(x.icon,1.7)}${x.nome}</a>`).join('');
+  const tabs=Object.entries(MANEJO).map(([k,x])=>`<a href="#manejo-${k}" class="${k===key?'on':''}">${ic(x.icon,1.7)}${x.tab||x.nome}</a>`).join('');
   return `<section class="lhead fade"><div class="kick">Manejo por cultura</div><h1>${c.nome}</h1><p>${c.intro}</p></section>
     <div class="ctabs">${tabs}</div>
     ${MOSTRAR_VALIDACAO && c.itens.some(x=>x.validar)?`<div class="vbanner">${ic('alert',1.8)}<p><b>Versão para validação.</b> Itens marcados como <span class="vtag">a validar</span> são posicionamentos propostos que ainda precisam de confirmação técnica (estádio e cultura). Sempre consulte a bula.</p></div>`:''}
@@ -1759,14 +1837,14 @@ function render(){
   else if(h==='binova'){ html=vBinova(); crumb='Sobre a Agroceres Binova'; }
   else if(h==='manejo'){ html=vManejoHome(); crumb='Manejo'; }
   else if(h==='assistente'){ html=vIA(); crumb='Assistente IA'; tab='inicio'; }
-  else if(h.startsWith('manejo-') && MANEJO[h.slice(7)]){ html=vManejo(h.slice(7)); crumb='Manejo · '+MANEJO[h.slice(7)].nome; tab='manejo'; }
+  else if(h.startsWith('manejo-') && MANEJO[h.slice(7)]){ html=vManejo(h.slice(7)); crumb='Manejo · '+(MANEJO[h.slice(7)].tab||MANEJO[h.slice(7)].nome); tab='manejo'; }
   else if(l){ html=vLinha(l); crumb=l.nome; }
   else if(h.startsWith('compat-') && P.find(x=>x.id===h.slice(7) && x.compat)){ const cp=P.find(x=>x.id===h.slice(7)); html=vCompat(cp); crumb='Compatibilidade'; tab=cp.linha; }
   else if(p){ html=vProduto(p); crumb=LINHAS.find(x=>x.id===p.linha).nome; tab=p.linha; }
   else { html=vHome(); tab='inicio'; }
   app.innerHTML=html; $('#crumb').textContent=crumb;
   $('#back').classList.toggle('on', h!=='inicio');
-  $('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" class="${t[0]===tab?'on':''}">${ic(t[2],1.8)}${t[1]}</a>`).join('');
+  $('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" class="${t[0]===tab?'on':''}">${ic(t[2],1.8)}<span>${t[0]==='binova'?'Agroceres<br>Binova':t[1]}</span></a>`).join('');
   bindSearch(); bindCompat(); bindIA(); window.scrollTo(0,0);
   if(hist[hist.length-1]!==h) hist.push(h);
 }
